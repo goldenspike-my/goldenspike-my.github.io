@@ -1,0 +1,61 @@
+{
+  "title": "Why are Mulu's caves so big? Quiz",
+  "slug": "mulu-caves",
+  "description": "Watched “Why are Mulu's caves so much bigger than Batu Caves?” Test yourself on who dug them and why the roof doesn't keep falling in.",
+  "lang": "en",
+  "order": 11,
+  "draft": false,
+  "questions": [
+    {
+      "question": "What mainly dug out Mulu's giant caves?",
+      "options": [
+        "People with machines",
+        "An earthquake or a volcano",
+        "Water"
+      ],
+      "answer": 3,
+      "explanation": "Rain picks up a little carbon dioxide from the air and becomes a very weak acid that slowly dissolves limestone along its cracks. At Mulu the digging is done mainly by whole rivers that disappear underground."
+    },
+    {
+      "question": "Why do whole rivers disappear into the limestone at Mulu?",
+      "options": [
+        "The mountain next door is made of rock water can't soak into, so rain runs off it as rivers that sink underground when they reach the limestone",
+        "Mulu's limestone is soft, so a river breaks straight through it",
+        "People once diverted the rivers into the caves"
+      ],
+      "answer": 1,
+      "explanation": "Gunung Mulu is over 2,300 metres high and isn't limestone, so rain can't soak in. Like rain on a tin roof, it runs off as rivers, and as soon as they meet the limestone they vanish underground."
+    },
+    {
+      "question": "With so much empty space, why doesn't the roof keep falling in?",
+      "options": [
+        "Hidden pillars hold it up",
+        "It does collapse, but the limestone is unusually strong with few cracks, so the caves grow very big first, and the river dissolves and carries away the fallen rock",
+        "The air inside holds the roof up"
+      ],
+      "answer": 2,
+      "explanation": "Mulu's limestone is exceptionally strong and has few cracks, so the caves can grow very large before collapsing. The river slowly dissolves and carries away the fallen blocks, so the chamber actually keeps getting bigger."
+    },
+    {
+      "question": "Why could Mulu's rivers keep digging almost non-stop for millions of years?",
+      "options": [
+        "There were no ice ages to freeze the water and no long dry seasons, so the rivers flowed all year round",
+        "Sea water kept flooding into the caves",
+        "A nearby volcano kept heating the groundwater"
+      ],
+      "answer": 1,
+      "explanation": "Ice ages freeze water and long dry seasons dry rivers up. Mulu had neither, so its rivers could keep eroding without a break."
+    },
+    {
+      "question": "How do scientists know which level of Mulu's caves is older?",
+      "options": [
+        "By how many plants grow at the entrance",
+        "By dating the stalagmites and sediment inside, which shows the higher the cave, the older it is",
+        "By counting the bats living there"
+      ],
+      "answer": 2,
+      "explanation": "As the ground slowly rises, the river finds a lower route and the old cave is left above. Dating the stalagmites and sediment shows that the higher caves are older, with the oldest about three million years old."
+    }
+  ],
+  "publishAt": "2026-12-13 20:00"
+}

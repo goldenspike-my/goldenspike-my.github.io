@@ -1,0 +1,61 @@
+{
+  "title": "How do river terraces form? Quiz",
+  "slug": "river-terraces",
+  "description": "Watched “Why do some rivers have giant steps along their banks?” Test yourself on what a terrace used to be and why there are several of them.",
+  "lang": "en",
+  "order": 12,
+  "draft": false,
+  "questions": [
+    {
+      "question": "What was the flat top of a river terrace originally?",
+      "options": [
+        "The bed in the middle of the river channel",
+        "Rice terraces dug by people",
+        "The flat land beside the river that floods and that the river built up layer by layer"
+      ],
+      "answer": 3,
+      "explanation": "Each time the river floods it spreads a layer of mud and sand beside it, and over time this builds a wide flat area called a floodplain. The flat top of a terrace is an old floodplain."
+    },
+    {
+      "question": "How can you tell a flat terrace was laid down by a river?",
+      "options": [
+        "Dig into it and you find pebbles rounded by the river and layer after layer of river sand",
+        "Water plants always grow on it",
+        "It's darker than the hills around it"
+      ],
+      "answer": 1,
+      "explanation": "Pebbles rounded by flowing water and layers of river sand are only found where a river once ran. That's how geologists recognised these terraces in Borneo."
+    },
+    {
+      "question": "Why does the river now flow tens of metres below its old floodplain?",
+      "options": [
+        "The weight of the water pushed the flat land down",
+        "The ground slowly rose or the sea level fell, so the river had to cut downwards to reach the sea",
+        "People dug the channel deeper"
+      ],
+      "answer": 2,
+      "explanation": "Rivers flow downhill into the sea. If the ground rises or the sea level drops, the river has to cut down. Once it has carved a narrower channel, the old floodplain is left high above, where floods no longer reach it."
+    },
+    {
+      "question": "What was the sea around the Malay Peninsula like about twenty thousand years ago?",
+      "options": [
+        "More than a hundred metres lower than today, so the Malay Peninsula, Sumatra and Borneo were one big stretch of land",
+        "More than a hundred metres higher, with most of the peninsula under water",
+        "About the same as today"
+      ],
+      "answer": 1,
+      "explanation": "So much water was locked up as ice on land that sea level was more than a hundred metres lower than today. The Malay Peninsula, Sumatra and Borneo were joined into one landmass, and rivers had to run further and lower to reach the sea."
+    },
+    {
+      "question": "When a river has several terraces, which one is the oldest?",
+      "options": [
+        "The lowest",
+        "The middle one",
+        "The highest"
+      ],
+      "answer": 3,
+      "explanation": "The river cuts down, pauses to build a new floodplain, then cuts down again, leaving each new flat below the last. Each step marks one pause, so the highest is the oldest and the lowest is the newest."
+    }
+  ],
+  "publishAt": "2026-12-20 20:00"
+}
