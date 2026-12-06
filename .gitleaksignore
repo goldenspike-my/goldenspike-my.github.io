@@ -1,0 +1,6 @@
+# Reviewed false positives (added only with the owner's OK).
+
+# cloudflareAnalyticsToken in src/data/site.json is the Cloudflare Web Analytics beacon token.
+# It is rendered into every page's public data-cf-beacon tag by design and can only send page-view
+# beacons. It is not an API token and grants no account access. Reviewed and approved 2026-12-07.
+bb1392fe76aab45e009c6525da145ff328e68231:src/data/site.json:generic-api-key:6
