@@ -1,6 +1,68 @@
 {
   "videos": [
     {
+      "youtubeId": "IgGRZgFR12A",
+      "title": "大地震之后，下一个会不会更大？",
+      "titleEn": "After a big earthquake, could the next one be even bigger?",
+      "series": "seismology",
+      "format": "short",
+      "date": "2026-12-17"
+    },
+    {
+      "youtubeId": "zymmWKQ8Mqw",
+      "title": "恐龙的骨头是怎么变成石头的？",
+      "titleEn": "How does a dinosaur bone turn into stone?",
+      "series": "rocks",
+      "format": "short",
+      "date": "2026-12-15"
+    },
+    {
+      "youtubeId": "NSsnuYe_iVI",
+      "title": "海滩的沙子为什么有白的、黄的，还有黑的？",
+      "titleEn": "Why is beach sand white, yellow or even black?",
+      "series": "rocks",
+      "format": "short",
+      "date": "2026-12-10"
+    },
+    {
+      "youtubeId": "oSl9EHMArWA",
+      "title": "苏门答腊地震，为什么吉隆坡的高楼会晃？",
+      "titleEn": "Why did KL's tall buildings sway in a Sumatra earthquake?",
+      "series": "seismology",
+      "format": "short",
+      "date": "2026-12-08"
+    },
+    {
+      "youtubeId": "atyNaTfSz1I",
+      "title": "旁边没有山挡着，河为什么还是弯来弯去？",
+      "titleEn": "With no hills in the way, why do rivers still wind like snakes?",
+      "series": "landforms",
+      "format": "short",
+      "date": "2026-12-19"
+    },
+    {
+      "youtubeId": "9ijNdEAt5aY",
+      "title": "河边为什么会有一层一层的台阶？",
+      "titleEn": "Why do some rivers have giant steps along their banks?",
+      "series": "landforms",
+      "date": "2026-12-20"
+    },
+    {
+      "youtubeId": "KdRYinBAq4s",
+      "title": "同样是水，为什么会在洞里长出石头？",
+      "titleEn": "If water dissolves caves, why does it grow rock inside them?",
+      "series": "landforms",
+      "format": "short",
+      "date": "2026-12-12"
+    },
+    {
+      "youtubeId": "AJbSUTauGoY",
+      "title": "姆鲁（Mulu）的洞，为什么比 Batu Caves 大那么多？",
+      "titleEn": "Why are Mulu's caves so much bigger than Batu Caves?",
+      "series": "landforms",
+      "date": "2026-12-13"
+    },
+    {
       "youtubeId": "GLL0USA3Zpk",
       "title": "Langkawi Geopark 到底是什么？",
       "titleEn": "What exactly is the Langkawi Geopark?",

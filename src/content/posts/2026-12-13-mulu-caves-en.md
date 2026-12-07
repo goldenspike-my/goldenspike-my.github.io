@@ -18,12 +18,13 @@ tags:
   - Batu Caves
 draft: false
 publishAt: "2026-12-13 20:00"
+youtubeId: AJbSUTauGoY
 ---
 Most visitors to Mulu in Sarawak walk into the same handful of caves: Deer Cave, Lang Cave, Clearwater Cave and the Cave of the Winds.[7] Inside, you feel tiny. But few people know what they're looking at. Why are the caves here so big? Why are they stacked on top of each other? And what made all those pits and hollows in the walls?
 
 This episode is about why Mulu's caves are so much bigger than Batu Caves. This post takes a different route. It's for anyone heading to Mulu, or who has already been: what to look at once you're inside, and what it tells you.
 
-If you'd like the one-minute version first, the teaser short for this episode, "If water dissolves caves, why does it grow rock inside them?", explains how stalactites and stalagmites grow drop by drop.
+If you'd like the one-minute version first, the teaser short for this episode, "[If water dissolves caves, why does it grow rock inside them?](https://youtube.com/shorts/KdRYinBAq4s)", explains how stalactites and stalagmites grow drop by drop.
 
 ## First, the caves you visit aren't the Sarawak Chamber
 

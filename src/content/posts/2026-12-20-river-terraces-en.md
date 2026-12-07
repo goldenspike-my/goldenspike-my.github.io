@@ -17,12 +17,13 @@ tags:
   - Sundaland
 draft: false
 publishAt: "2026-12-20 20:00"
+youtubeId: 9ijNdEAt5aY
 ---
 When a banjir goes down, the worst part of the clean-up is the thick layer of mud left on the floor. For a river, though, that mud is how it lays its own floor. Each time it floods, it spreads another layer of mud and sand beside it, and over time this builds a wide, flat area called a floodplain.
 
 This episode is about why some rivers have steps along their banks, like a staircase. The short answer is that each step is an old floor of the river, left behind when the river cut down below it. This post looks at it from a different angle: if you're standing by a river, how can you tell whether the land in front of you is a terrace, and what can you read from it?
 
-If you'd like the one-minute version first, the teaser short for this episode, "With no hills in the way, why do rivers still wind like snakes?", explains why rivers bend.
+If you'd like the one-minute version first, the teaser short for this episode, "[With no hills in the way, why do rivers still wind like snakes?](https://youtube.com/shorts/atyNaTfSz1I)", explains why rivers bend.
 
 ## What a terrace looks like
 
