@@ -4,6 +4,8 @@
 //    就会变成一个有标签的提示框；普通引用块仍然是大字金句。
 // 2. 参考资料编号：正文里的 [1] [2] 会变成上标小数字，点一下跳到文末对应的参考资料；
 //    文末「参考资料 / References」标题下面的编号列表会自动加上锚点。
+// 3. 网址当链接文字时（[https://…](https://…)），照网址原样显示：
+//    网址里的底线 _ 不会被当成斜体，Wikimedia 的长档名才不会变乱。
 
 const REF_HEADING = /^(参考资料|参考文献|references|sources)$/i;
 const CITE = /\[(\d{1,2})\]/g;
@@ -69,8 +71,25 @@ function linkCitations(node, refsList) {
   node.children = out;
 }
 
+function showRawUrls(node) {
+  if (!node.children) return;
+  for (const child of node.children) {
+    if (child.type === 'element' && child.tagName === 'a') {
+      const href = String(child.properties.href || '');
+      if (/^https?:\/\//.test(href) && /^\s*https?:\/\//.test(textOf(child))) {
+        let shown = href;
+        try { shown = decodeURI(href); } catch { /* 解不开就照原样 */ }
+        child.children = [text(shown)];
+      }
+      continue;
+    }
+    showRawUrls(child);
+  }
+}
+
 export default function rehypeBlog() {
   return (tree) => {
+    showRawUrls(tree);
     markCallouts(tree);
     const refs = markReferences(tree);
     if (refs) linkCitations(tree, refs);

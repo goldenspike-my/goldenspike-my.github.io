@@ -183,7 +183,7 @@ const coverSize = await imageSize(d.cover);
   .prose :global(.fig-left figcaption), .prose :global(.fig-right figcaption) { text-align: left; }
   .prose :global(h2), .prose :global(h3), .prose :global(hr) { clear: both; }
   .prose::after { content: ''; display: block; clear: both; }
-  .prose :global(a) { color: var(--gold-deep); text-underline-offset: 3px; }
+  .prose :global(a) { color: var(--gold-deep); text-underline-offset: 3px; overflow-wrap: anywhere; }
   .prose :global(ul), .prose :global(ol) { padding-left: 1.4em; margin: 0 0 22px; }
   .prose :global(li) { margin-bottom: 6px; }
   .prose :global(strong) { color: #1A160C; }
