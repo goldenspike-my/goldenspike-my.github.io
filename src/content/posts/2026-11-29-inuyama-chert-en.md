@@ -10,6 +10,7 @@ cover: /uploads/blog/inuyama-thumb.jpg
 coverAlt: "Me standing in front of layered chert by the Kiso River, with the words \"Rocks under the castle, from the deep sea?\" in Chinese"
 heroImage: /uploads/blog/inuyama-chert-layers.jpg
 heroImageAlt: Bedded chert by the Kiso River below Inuyama Castle, in layers of reddish brown and dark grey
+youtubeId: cbnXFSyrMZQ
 tags:
   - Geology
   - Chert

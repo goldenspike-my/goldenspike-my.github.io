@@ -10,6 +10,7 @@ cover: /uploads/blog/inuyama-thumb.jpg
 coverAlt: 我站在木曽川河边一层一层的 chert 前面，大字写着“城堡下的石头 来自深海？”
 heroImage: /uploads/blog/inuyama-chert-layers.jpg
 heroImageAlt: 犬山城下面木曽川河边的层状 chert，一层一层的红褐色和深灰色
+youtubeId: cbnXFSyrMZQ
 tags:
   - 地质学
   - Chert
