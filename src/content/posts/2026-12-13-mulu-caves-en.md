@@ -121,7 +121,7 @@ Second, look up at the roof, then down at the floor. Are there boulders bigger t
 
 Third, are the walls smooth, or eaten into pits? Are there lots of bats or swiftlets about? If so, you may be watching bat droppings dig a cave.
 
-Next time we leave the caves and look at the giant steps along some riverbanks. They follow the same logic as Mulu's caves: the ground rises, the river cuts down, and what was there before is left behind above it. See you next time.
+See you next time.
 
 ## References
 
