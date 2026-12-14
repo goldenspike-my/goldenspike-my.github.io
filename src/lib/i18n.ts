@@ -50,7 +50,7 @@ export const specimenTypes = {
 } as const;
 
 // 按钮、标题等文字放在 src/data/ui.json（可以在 Pages CMS「网站文字」里修改）
-const dict: Record<string, { zh: string; en: string }> = ui;
+const dict: Record<string, { zh?: string; en?: string }> = ui;   // 有些字只有一种语言（例如给英文读者看的提示）
 
 export type Key = keyof typeof ui;
 export function t(lang: Lang, key: Key): string {

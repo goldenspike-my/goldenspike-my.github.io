@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import { t, url, type Lang } from '../lib/i18n';
 import { getQuizzes } from '../lib/quizzes';
 import { slugOf, findTwin } from '../lib/twins';
+import { jsonForScript } from '../lib/json';
 interface Props { quiz: CollectionEntry<'quizzes'>; lang: Lang }
 const { quiz, lang } = Astro.props;
 const d = quiz.data;
@@ -16,7 +17,7 @@ const labels = {
   correct: t(lang, 'correct'), wrong: t(lang, 'wrong'), score: t(lang, 'score'),
 };
 ---
-<Base lang={lang} title={d.title} description={d.description} active="quiz" altHref={altHref}>
+<Base lang={lang} title={d.title} description={d.description} active="quiz" altHref={altHref} hasTwin={!!twin}>
   <section class="sec-dark banner">
     <div class="wrap narrow">
       <a class="back" href={url(lang, '/quiz')}>← {t(lang, 'backToQuizzes')}</a>
@@ -42,7 +43,7 @@ const labels = {
       </div>
     </div>
   </section>
-  <script type="application/json" id="quiz-data" set:html={JSON.stringify({ questions: d.questions, labels })}></script>
+  <script type="application/json" id="quiz-data" set:html={jsonForScript({ questions: d.questions, labels })}></script>
 </Base>
 
 <style>

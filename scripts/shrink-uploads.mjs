@@ -6,8 +6,9 @@ let sharp;
 try {
   sharp = (await import('sharp')).default;
 } catch {
-  console.log('[shrink-uploads] sharp not available, skipping.');
-  process.exit(0);
+  // 在 GitHub 上少了 sharp 就停下来：不然网站会带着几 MB 的原图发布，却没人发现
+  console.log('[shrink-uploads] sharp not available.');
+  process.exit(process.env.CI ? 1 : 0);
 }
 
 const DIR = 'public/uploads';
@@ -24,7 +25,7 @@ for (const name of readdirSync(DIR, { recursive: true })) {
   const meta = await img.metadata();
   const resized = img.resize({ width: MAX, height: MAX, fit: 'inside', withoutEnlargement: true });
   const out = /\.png$/i.test(name)
-    ? await resized.png({ compressionLevel: 9, palette: true }).toBuffer()
+    ? await resized.png({ compressionLevel: 9 })   // 不用 palette：它会把图压成 256 色，渐层会出现色带.toBuffer()
     : /\.webp$/i.test(name)
       ? await resized.webp({ quality: 82 }).toBuffer()
       : await resized.jpeg({ quality: 82, mozjpeg: true }).toBuffer();

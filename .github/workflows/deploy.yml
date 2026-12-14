@@ -9,10 +9,9 @@ on:
     - cron: '17 * * * *'   # 每小时重新生成一次；GitHub 常常隔好几个小时才真的跑，所以博客、测验在发布当天 0 点（马来西亚时间）就放出（src/lib/release.ts）
   workflow_dispatch:
 
+# 预设只能读仓库；发布要用的权限只给下面的 deploy（build 会跑 npm 装的第三方程式，不该拿到发布权限）
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -21,6 +20,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15   # 卡住就停，不要挡住后面每小时的发布
+    permissions:
+      contents: read
+      pages: read         # configure-pages 只需要读 Pages 的设定
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -30,6 +33,8 @@ jobs:
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - run: npm ci
+      - run: npm run check   # 类型检查：写错的栏位、文字的 key 在这里就会被挡下来
+      - run: npm test        # 排程时间、中英文配对、地震波形解码的小测试
       - run: node scripts/shrink-uploads.mjs   # 发布前把太大的照片缩小（不改动仓库里的原图）
       - run: npm run build
         env:
@@ -42,6 +47,10 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

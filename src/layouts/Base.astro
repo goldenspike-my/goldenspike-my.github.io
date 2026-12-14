@@ -6,8 +6,10 @@ import site from '../data/site.json';
 import { switchLangPath, asset, t, url, type Lang } from '../lib/i18n';
 // altHref：另一种语言的对应页面（例如文章的英文版）；没给就用同一路径
 // type：文章页写 'article'，分享时平台会当成文章；noindex：不想被搜索引擎收录的页（404）
-interface Props { lang: Lang; title?: string; description?: string; active?: string; image?: string; altHref?: string; type?: 'website' | 'article'; noindex?: boolean }
-const { lang, title, description, active, image, altHref, type = 'website', noindex = false } = Astro.props;
+// hasTwin：文章／测验没有另一种语言的版本时写 false。altHref 这时只是「换语言」按钮要去的列表页，
+//          不是同一篇内容，所以不能当成 hreflang 告诉搜索引擎
+interface Props { lang: Lang; title?: string; description?: string; active?: string; image?: string; altHref?: string; hasTwin?: boolean; type?: 'website' | 'article'; noindex?: boolean }
+const { lang, title, description, active, image, altHref, hasTwin = true, type = 'website', noindex = false } = Astro.props;
 const siteName = t(lang, 'siteName');
 const fullTitle = title ? `${title} · ${siteName}` : siteName;
 const desc = description || t(lang, 'siteDescription');
@@ -25,7 +27,8 @@ const enHref = lang === 'en' ? path : (altHref ?? switchLangPath(path, 'en'));
 <head>
   <meta charset="utf-8" />
   <!-- 有 JavaScript 才把要「浮现」的东西先藏起来；没有 JS 就全部直接显示 -->
-  <script is:inline>document.documentElement.classList.add("js")</script>
+  <!-- 保险：4 秒后下面的「浮现」程式还没跑起来（例如档案没载到），就把 js 拿掉，内容照样全部显示 -->
+  <script is:inline>document.documentElement.classList.add("js");setTimeout(function(){if(!window.gsReveal)document.documentElement.classList.remove("js")},4000)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={desc} />
@@ -38,9 +41,13 @@ const enHref = lang === 'en' ? path : (altHref ?? switchLangPath(path, 'en'));
     ? <meta name="robots" content="noindex" />
     : <Fragment>
         <link rel="canonical" href={abs(path)} />
-        <link rel="alternate" hreflang="zh-Hans" href={abs(zhHref)} />
-        <link rel="alternate" hreflang="en" href={abs(enHref)} />
-        <link rel="alternate" hreflang="x-default" href={abs(zhHref)} />
+        {hasTwin
+          ? <Fragment>
+              <link rel="alternate" hreflang="zh-Hans" href={abs(zhHref)} />
+              <link rel="alternate" hreflang="en" href={abs(enHref)} />
+              <link rel="alternate" hreflang="x-default" href={abs(zhHref)} />
+            </Fragment>
+          : <link rel="alternate" hreflang={lang === 'zh' ? 'zh-Hans' : 'en'} href={abs(path)} />}
       </Fragment>}
   <link rel="alternate" type="application/rss+xml" title={`${siteName} · ${t(lang, 'blog')}`} href={url(lang, '/rss.xml')} />
   <link rel="sitemap" href={asset('sitemap.xml')} />
@@ -88,6 +95,7 @@ const enHref = lang === 'en' ? path : (altHref ?? switchLangPath(path, 'en'));
   <Footer lang={lang} />
   <script>
     // 滚动到画面里才浮现（data-reveal / .reveal-list）。已经滚过头的也一起显示，免得跳页时漏掉
+    (window as any).gsReveal = true;   // 告诉 <head> 里的保险：这段程式有跑起来
     let pending = [...document.querySelectorAll<HTMLElement>("[data-reveal], .reveal-list")];
     const check = () => {
       const line = innerHeight * 0.9;

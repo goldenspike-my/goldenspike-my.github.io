@@ -28,7 +28,7 @@ export async function fetchQuakes(feed: FeedKey): Promise<Quake[]> {
     depth: f.geometry.coordinates[2],
     lon: f.geometry.coordinates[0],
     lat: f.geometry.coordinates[1],
-    url: f.properties.url,
+    url: safeUrl(f.properties.url),
   })).sort((a, b) => b.time - a.time);
 }
 
@@ -57,8 +57,13 @@ export function timeAgo(ms: number, lang: string): string {
   return rtf.format(-Math.round(hrs / 24), 'day');
 }
 
+/** 只收 https 的连结（资料来自外面的网站）；其他一律换成 USGS 首页 */
+export function safeUrl(u: unknown): string {
+  return typeof u === 'string' && /^https:\/\//i.test(u) ? u : 'https://earthquake.usgs.gov/';
+}
+
 export function escapeHtml(s: string): string {
-  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 }
 
 export function quakeItemHtml(q: Quake, lang: string, depthLabel: string): string {

@@ -15,19 +15,30 @@ export function parseRelease(value?: string | Date | null): Date | undefined {
     const iso = value.toISOString();
     return iso.endsWith('T00:00:00.000Z') ? new Date(`${iso.slice(0, 10)}T${DEFAULT_TIME}:00${TZ}`) : value;
   }
+  const valid = (d: Date) => (isNaN(d.getTime()) ? undefined : d);   // 例如 2026-13-40：不是真的日期
   const s = value.trim();
-  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return new Date(`${s}T${DEFAULT_TIME}:00${TZ}`);
-  const m = s.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{1,2}):(\d{2})$/);
-  if (m) return new Date(`${m[1]}T${m[2].padStart(2, '0')}:${m[3]}:00${TZ}`);
-  const d = new Date(s);
-  return isNaN(d.getTime()) ? undefined : d;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return valid(new Date(`${s}T${DEFAULT_TIME}:00${TZ}`));
+  const m = s.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+  if (m) return valid(new Date(`${m[1]}T${m[2].padStart(2, '0')}:${m[3]}:${m[4] ?? '00'}${TZ}`));
+  // 其他写法只收「自己带时区」的 ISO 字串。没带时区的不猜：GitHub 的机器是 UTC，猜了会晚 8 小时。
+  // 认不出来就回传 undefined；content.config.ts 和下面的 videoRelease 会让网站生成失败，不会悄悄提早发布。
+  if (!/(Z|[+-]\d{2}:?\d{2})$/i.test(s)) return undefined;
+  return valid(new Date(s));
 }
+
+/** 给人看的错误讯息（写错发布时间时） */
+export const RELEASE_HELP = '发布时间看不懂。写成 2026-11-01 或 2026-11-01 20:00（马来西亚时间）';
 
 type ManualVideo = { youtubeId?: string; date?: string; publishAt?: string };
 const videoRelease = new Map(
   ((manual.videos as ManualVideo[]) ?? [])
     .filter((v) => v.youtubeId)
-    .map((v) => [v.youtubeId!, parseRelease(v.publishAt) ?? parseRelease(v.date)] as const),
+    .map((v) => {
+      for (const k of ['publishAt', 'date'] as const) {
+        if (v[k] && !parseRelease(v[k])) throw new Error(`src/data/videos.json（${v.youtubeId}）${k} "${v[k]}"：${RELEASE_HELP}`);
+      }
+      return [v.youtubeId!, parseRelease(v.publishAt) ?? parseRelease(v.date)] as const;
+    }),
 );
 
 /** 某支 YouTube 视频预定公开的时间（videos.json 里写的） */

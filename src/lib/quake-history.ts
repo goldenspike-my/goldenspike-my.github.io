@@ -16,10 +16,7 @@ export function getQuakeHistory(): Promise<HistQuake[]> {
     const [s, w, n, e] = HISTORY_BOX;
     const q = `https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&minlatitude=${s}&maxlatitude=${n}&minlongitude=${w}&maxlongitude=${e}&minmagnitude=${HISTORY_MIN_MAG}&starttime=${HISTORY_START}&orderby=time-asc`;
     try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 20000);
-      const res = await fetch(q, { signal: ctrl.signal });
-      clearTimeout(timer);
+      const res = await fetch(q, { signal: AbortSignal.timeout(20000) });   // 20 秒：连读内容的时间也算在里面
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const lines = (await res.text()).trim().split('\n').slice(1);
       return lines.map((l) => {

@@ -12,7 +12,7 @@ const { lang, limit = 6 } = Astro.props;
 
 
 <script>
-  import { fetchQuakes, quakeItemHtml } from '../lib/quakes';
+  import { fetchQuakes, quakeItemHtml, escapeHtml } from '../lib/quakes';
   document.querySelectorAll<HTMLElement>('.qlist-wrap').forEach(async (el) => {
     const ul = el.querySelector('ul')!;
     const { lang = 'zh', limit = '6', depth = '', error = '', empty = '' } = el.dataset;
@@ -20,9 +20,9 @@ const { lang, limit = 6 } = Astro.props;
       const quakes = (await fetchQuakes('day45')).slice(0, Number(limit));
       ul.innerHTML = quakes.length
         ? quakes.map((q) => quakeItemHtml(q, lang, depth)).join('')
-        : `<li class="qstatus">${empty}</li>`;
+        : `<li class="qstatus">${escapeHtml(empty)}</li>`;
     } catch {
-      ul.innerHTML = `<li class="qstatus">${error}</li>`;
+      ul.innerHTML = `<li class="qstatus">${escapeHtml(error)}</li>`;
     }
   });
 </script>

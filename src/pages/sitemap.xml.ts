@@ -1,6 +1,7 @@
 // 网页清单（sitemap）：告诉搜索引擎网站有哪些页面，中英文两版互相对应。
 // 新增一个固定页面时，把它的路径加进下面的 fixed。文章和测验会自动列进来。
 import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
 import { getPosts } from '../lib/posts';
 import { getQuizzes } from '../lib/quizzes';
 import { slugOf, findTwin } from '../lib/twins';
@@ -14,7 +15,9 @@ type Page = { loc: string; alt: Partial<Record<Lang, string>>; lastmod?: Date };
 export const GET: APIRoute = async ({ site }) => {
   // 每一页：自己的网址 + 两种语言的对应网址（有的话）
   const pages: Page[] = [];
-  for (const p of fixed) {
+  // 标本页有内容了才列进去（跟导航一样）
+  const hasSpecimens = (await getCollection('specimens')).length > 0;
+  for (const p of hasSpecimens ? [...fixed, '/gallery'] : fixed) {
     const alt = { zh: full(site, url('zh', p)), en: full(site, url('en', p)) };
     pages.push({ loc: alt.zh, alt }, { loc: alt.en, alt });
   }

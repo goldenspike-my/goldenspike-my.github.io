@@ -9,7 +9,7 @@ type Line = { geometry: { coordinates: [number, number][] } };
 
 function platePath(): string {
   let d = '';
-  for (const f of (plates as { features: Line[] }).features) {
+  for (const f of (plates as unknown as { features: Line[] }).features) {
     let seg = '', prev = '', px = 0, n = 0;
     for (const [lon, lat] of f.geometry.coordinates) {
       const x = Math.round(lon + 180), y = Math.round(90 - lat);

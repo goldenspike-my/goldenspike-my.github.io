@@ -3,6 +3,10 @@ import Base from '../layouts/Base.astro';
 import { getEntry, render } from 'astro:content';
 import { t, url, type Lang } from '../lib/i18n';
 import data from '../data/gssps.json';
+import { jsonForScript } from '../lib/json';
+import { getPosts } from '../lib/posts';
+import { getQuizzes } from '../lib/quizzes';
+import { slugOf } from '../lib/twins';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const zh = lang === 'zh';
@@ -10,6 +14,10 @@ const zh = lang === 'zh';
 // 说明文字：src/content/pages/golden-spikes-zh.md / -en.md（Pages CMS 可以改）
 const page = await getEntry('pages', `golden-spikes-${lang}`);
 const Content = page ? (await render(page)).Content : null;
+
+// 页面底下的两个按钮：文章／测验真的存在才放（以后改了网址名称，也不会留下打不开的连结）
+const hasPost = (await getPosts(lang)).some((p) => slugOf(p) === 'what-is-a-golden-spike');
+const hasQuiz = (await getQuizzes(lang)).some((q) => slugOf(q) === 'golden-spike');
 
 const spikes = data.gssps;
 // 时间轴：从老到新排的「纪」
@@ -106,12 +114,12 @@ const langkawi = { lat: 6.40, lon: 99.68, label: t(lang, 'gsLangkawi') };
         </table>
       </div>
       <p class="links">
-        <a class="btn btn-gold" href={url(lang, '/blog/what-is-a-golden-spike')}>{t(lang, 'gsReadPost')}</a>
-        <a class="btn btn-ghost" href={url(lang, '/quiz/golden-spike')}>{t(lang, 'gsTakeQuiz')}</a>
+        {hasPost && <a class="btn btn-gold" href={url(lang, '/blog/what-is-a-golden-spike')}>{t(lang, 'gsReadPost')}</a>}
+        {hasQuiz && <a class="btn btn-ghost" href={url(lang, '/quiz/golden-spike')}>{t(lang, 'gsTakeQuiz')}</a>}
       </p>
     </div>
   </section>
-  <script type="application/json" id="gs-data" set:html={JSON.stringify({ spikes: clientData, langkawi })}></script>
+  <script type="application/json" id="gs-data" set:html={jsonForScript({ spikes: clientData, langkawi })}></script>
 </Base>
 
 <style>
@@ -290,5 +298,5 @@ const langkawi = { lat: 6.40, lon: 99.68, label: t(lang, 'gsLangkawi') };
       document.getElementById('map')!.scrollIntoView({ behavior: 'smooth', block: 'center' });
       select(i);
     }));
-  });
+  }).catch(() => {});   // 地图开不了（例如没有 WebGL）：下面的表格照样能看
 </script>

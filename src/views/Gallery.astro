@@ -2,10 +2,12 @@
 import Base from '../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { t, asset, specimenTypes, type Lang } from '../lib/i18n';
+import { imageSize } from '../lib/image-size.mjs';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const items = (await getCollection('specimens')).sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
-const rendered = await Promise.all(items.map(async (s) => ({ s, Content: (await render(s)).Content })));
+// size：图片的宽高，写进 <img>，图片载入时页面不会往下跳
+const rendered = await Promise.all(items.map(async (s) => ({ s, Content: (await render(s)).Content, size: await imageSize(s.data.image) })));
 const usedTypes = (Object.keys(specimenTypes) as (keyof typeof specimenTypes)[]).filter((k) => items.some((s) => s.data.type === k));
 ---
 <Base lang={lang} title={t(lang, 'gallery')} active="gallery">
@@ -29,10 +31,10 @@ const usedTypes = (Object.keys(specimenTypes) as (keyof typeof specimenTypes)[])
       )}
 
       <div class="masonry" id="gallery">
-        {rendered.map(({ s, Content }, i) => (
+        {rendered.map(({ s, Content, size }, i) => (
           <figure class="item" data-type={s.data.type}>
             <button type="button" class="open" data-dialog={`spec-${i}`} aria-label={s.data.name}>
-              <img src={asset(s.data.image)} alt={s.data.name} loading="lazy" />
+              <img src={asset(s.data.image)} alt={s.data.name} loading="lazy" {...size} />
             </button>
             <figcaption>
               <span class="name">{lang === 'en' && s.data.nameEn ? s.data.nameEn : s.data.name}</span>

@@ -2,6 +2,10 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import { twinId } from './lib/twins';
+import { parseRelease, RELEASE_HELP } from './lib/release';
+
+// 排程时间写错（认不出来）就让网站生成失败，不要悄悄照别的时间发布
+const publishAt = z.string().optional().refine((v) => !v || parseRelease(v) !== undefined, { message: RELEASE_HELP });
 
 // 博客文章：src/content/posts/*.md
 const posts = defineCollection({
@@ -19,7 +23,7 @@ const posts = defineCollection({
     youtubeId: z.string().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
-    publishAt: z.string().optional(),   // 排程："2026-11-01 20:00"（马来西亚时间）
+    publishAt,   // 排程："2026-11-01 20:00"（马来西亚时间）
   }),
 });
 
@@ -33,13 +37,13 @@ const quizzes = defineCollection({
     youtubeId: z.string().optional(),
     order: z.number().default(0),
     draft: z.boolean().default(false),
-    publishAt: z.string().optional(),
+    publishAt,
     questions: z.array(z.object({
       question: z.string(),
       options: z.array(z.string()).min(2),
       answer: z.number().int().min(1), // 第几个选项是正确答案（从 1 开始数）
       explanation: z.string().default(''),
-    })).min(1),
+    }).refine((q) => q.answer <= q.options.length, { message: 'answer 比选项的数量还大（没有这个选项）', path: ['answer'] })).min(1),
   }),
 });
 

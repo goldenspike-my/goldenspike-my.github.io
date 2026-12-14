@@ -24,10 +24,7 @@ function decode(s: string): string {
 async function fetchRss(): Promise<{ id: string; title: string; date: Date; short: boolean }[]> {
   const feed = `https://www.youtube.com/feeds/videos.xml?channel_id=${site.youtubeChannelId}`;
   try {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 8000);
-    const res = await fetch(feed, { signal: ctrl.signal });
-    clearTimeout(timer);
+    const res = await fetch(feed, { signal: AbortSignal.timeout(8000) });   // 8 秒：连读内容的时间也算在里面
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const xml = await res.text();
     const entries = xml.split('<entry>').slice(1);
@@ -49,6 +46,7 @@ export function getVideos(): Promise<Video[]> {
   cache ??= (async () => {
     const list = (manual.videos as ManualVideo[]) ?? [];
     const byId = new Map(list.filter((m) => m.youtubeId).map((m) => [m.youtubeId!, m]));
+    for (const m of list) if (!m.date) console.warn(`[videos] "${m.title}" has no date in src/data/videos.json; it will be listed last.`);
     const rss = await fetchRss();
     const toVideo = (id: string, title: string, date: Date, m?: ManualVideo, short = false): Video => {
       const isShort = m?.format ? m.format === 'short' : short;

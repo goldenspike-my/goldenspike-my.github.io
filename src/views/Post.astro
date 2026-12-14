@@ -24,7 +24,7 @@ const quizzes = await getQuizzes(d.lang);
 const quiz = (d.youtubeId && quizzes.find((q) => q.data.youtubeId === d.youtubeId)) || quizzes.find((q) => slugOf(q) === slugOf(post));
 const coverSize = await imageSize(d.cover);
 ---
-<Base lang={lang} title={d.title} description={d.description} active="blog" image={d.cover} altHref={altHref} type="article">
+<Base lang={lang} title={d.title} description={d.description} active="blog" image={d.cover} altHref={altHref} hasTwin={!!twin} type="article">
   <div class="sec-light">
     <div class="wrap layout">
       <article class="article" lang={d.lang === 'zh' ? 'zh-Hans' : 'en'}>

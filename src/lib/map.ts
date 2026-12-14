@@ -73,7 +73,9 @@ export interface MapOptions {
 }
 
 /** 建一张品牌地图，载入完成后才 resolve */
-export function createMap(o: MapOptions): Promise<MLMap> {
+// async：没有 WebGL 时 new Map() 会直接丢错误；这样写它会变成「失败的 Promise」，页面可以 .catch 接住，
+// 不会让整段程式停掉（地震列表、表格照样能用）
+export async function createMap(o: MapOptions): Promise<MLMap> {
   const map = new maplibregl.Map({
     container: o.container,
     style: brandStyle(o.lang),
@@ -122,6 +124,4 @@ export function firstSymbolLayer(map: MLMap): string | undefined {
   return map.getStyle().layers.find((l) => l.type === 'symbol')?.id;
 }
 
-export function escapeHtml(s: string): string {
-  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
-}
+export { escapeHtml } from './quakes';

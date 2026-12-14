@@ -26,7 +26,7 @@ function decodeRecord(b: DataView, off: number) {
   const start = Date.UTC(yr, 0, doy, b.getUint8(off + 24), b.getUint8(off + 25), b.getUint8(off + 26)) + b.getUint16(off + 28) / 10;
   const dataOff = b.getUint16(off + 44);
   let bo = b.getUint16(off + 46), enc = 11, len = 512;
-  while (bo) {                                   // 找 blockette 1000（编码 + 记录长度）
+  for (let hops = 0; bo && hops < 16; hops++) {  // 找 blockette 1000（编码 + 记录长度）；最多跳 16 次，坏档案不会让它绕圈圈
     if (b.getUint16(off + bo) === 1000) { enc = b.getUint8(off + bo + 4); len = 1 << b.getUint8(off + bo + 6); }
     bo = b.getUint16(off + bo + 2);
   }
@@ -111,7 +111,8 @@ export function getRealTrace() { return (cached ??= fetchRealTrace().catch(() =>
 async function fetchRealTrace(): Promise<RealTrace | null> {
   if (process.env.GS_NO_FETCH) return null;
   const now = Date.now();
-  const quakes = (await (await get(USGS)).json()).features as any[];
+  const quakes = ((await (await get(USGS)).json()).features as any[])
+    .sort((a, b) => b.properties.time - a.properties.time);   // 最新的排前面（不靠 USGS 给的顺序）
   // 最新一次 M5+，而且至少 40 分钟前（地震台资料要一点时间才传上来）
   const q = quakes.find((f) => f.properties.mag >= 5 && f.properties.time < now - 40 * 60e3);
   if (!q) return null;

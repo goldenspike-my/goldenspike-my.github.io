@@ -107,40 +107,53 @@ const regions = [['global', 'global'], ['japan', 'japan'], ['seasia', 'seasia']]
     map.on('mouseenter', 'quakes', () => { map.getCanvas().style.cursor = 'pointer'; });
     map.on('mouseleave', 'quakes', () => { map.getCanvas().style.cursor = ''; });
     return map;
-  });
+  }).catch(() => null);   // 地图开不了（例如没有 WebGL）：下面的列表照样显示
 
   let feed: FeedKey = 'day45';
   let region: RegionKey = 'global';
-  const cache: Partial<Record<FeedKey, Quake[]>> = {};
+  const FRESH_MS = 5 * 60 * 1000;   // 资料超过 5 分钟就重新抓
+  const cache: Partial<Record<FeedKey, { at: number; quakes: Quake[] }>> = {};   // at = 这份资料是什么时候抓的
+  let request = 0;
   const list = document.getElementById('qlist')!;
   const count = document.getElementById('count')!;
   const updated = document.getElementById('updated')!;
 
-  async function draw(quakes: Quake[]) {
+  // move：要不要把地图移到选的区域（自动更新时不移，免得打断正在看地图的人）
+  function draw(quakes: Quake[], move: boolean) {
     const shown = quakes.filter((q) => inRegion(q, region));
     count.textContent = `${shown.length} ${ds.count}`;
     list.innerHTML = shown.length
       ? shown.map((q) => quakeItemHtml(q, lang, ds.depth)).join('')
-      : `<li class="qstatus">${ds.empty}</li>`;
-    const map = await mapReady;
-    (map.getSource('quakes') as any).setData({
-      type: 'FeatureCollection',
-      features: shown.map((q) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [q.lon, q.lat] },
-        properties: { mag: q.mag, place: q.place, time: q.time, depth: q.depth, url: q.url, color: magColor(q.mag) } })),
-    });
+      : `<li class="qstatus">${escapeHtml(ds.empty)}</li>`;
     const box = REGIONS[region];
-    if (box) map.fitBounds([[box[1], box[0]], [box[3], box[2]]], { padding: 20, duration: 900 });
-    else map.easeTo({ ...WORLD, duration: 900 });
+    // 列表不等地图：地图还没好、或者开不了，上面的列表都已经出来了
+    mapReady.then((map) => {
+      if (!map) return;
+      (map.getSource('quakes') as any).setData({
+        type: 'FeatureCollection',
+        features: shown.map((q) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [q.lon, q.lat] },
+          properties: { mag: q.mag, place: q.place, time: q.time, depth: q.depth, url: q.url, color: magColor(q.mag) } })),
+      });
+      if (!move) return;
+      if (box) map.fitBounds([[box[1], box[0]], [box[3], box[2]]], { padding: 20, duration: 900 });
+      else map.easeTo({ ...WORLD, duration: 900 });
+    });
   }
 
-  async function load() {
-    list.innerHTML = `<li class="qstatus">${ds.loading}</li>`;
+  async function load(move = true) {
+    const f = feed, mine = ++request;   // 记住这一次要的是哪一份：等资料的时候按钮可能又被按了
     try {
-      cache[feed] ??= await fetchQuakes(feed);
-      await draw(cache[feed]!);
-      updated.textContent = `${ds.updated} ${new Date().toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' })}`;   // 加时区：马来西亚 GMT+8、日本 GMT+9 读者看得懂
+      let data = cache[f];
+      if (!data || Date.now() - data.at >= FRESH_MS) {
+        if (!data) list.innerHTML = `<li class="qstatus">${escapeHtml(ds.loading)}</li>`;
+        data = cache[f] = { at: Date.now(), quakes: await fetchQuakes(f) };
+      }
+      if (mine !== request) return;     // 中途又按了别的：只画最后按的那一次
+      draw(data.quakes, move);
+      // 显示「资料是什么时候抓的」，不是现在几点。加时区：马来西亚 GMT+8、日本 GMT+9 读者看得懂
+      updated.textContent = `${ds.updated} ${new Date(data.at).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' })}`;
     } catch {
-      list.innerHTML = `<li class="qstatus">${ds.error}</li>`;
+      if (mine === request) list.innerHTML = `<li class="qstatus">${escapeHtml(ds.error)}</li>`;
     }
   }
 
@@ -154,4 +167,6 @@ const regions = [['global', 'global'], ['japan', 'japan'], ['seasia', 'seasia']]
   bindChips('feed-chips', (v) => { feed = v as FeedKey; load(); });
   bindChips('region-chips', (v) => { region = v as RegionKey; load(); });
   load();
+  // 页面开着的时候每 5 分钟自己更新一次（切到别的分页时不抓）
+  setInterval(() => { if (!document.hidden) load(false); }, FRESH_MS + 1000);
 </script>

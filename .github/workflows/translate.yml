@@ -22,6 +22,7 @@ concurrency:
 jobs:
   translate:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       HAS_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
     steps:
@@ -42,6 +43,13 @@ jobs:
       - if: steps.find.outputs.count != '0' && env.HAS_TOKEN != 'true'
         run: echo "::warning::Some content needs translating, but the CLAUDE_CODE_OAUTH_TOKEN secret is not set."
 
+      # Claude 可以写文件。先记下 git 自己的设定长什么样，翻译完再比一次：
+      # 要是 .git/config 或 hooks 被动过，后面的 git 指令就不跑（它们会带着可以写仓库的 token）。
+      - name: Snapshot git settings
+        if: steps.find.outputs.count != '0' && env.HAS_TOKEN == 'true'
+        run: |
+          { find .git/config .git/hooks .git/info -type f -exec sha256sum {} + 2>/dev/null || true; } | sort > "$RUNNER_TEMP/git-before"
+
       - name: Translate with Claude
         if: steps.find.outputs.count != '0' && env.HAS_TOKEN == 'true'
         env:
@@ -53,15 +61,45 @@ jobs:
           { cat scripts/translate-prompt.md; echo; echo "$PAIRS"; } > "$RUNNER_TEMP/prompt.md"
           claude -p "$(cat "$RUNNER_TEMP/prompt.md")" --allowedTools "Read,Write,Glob" --output-format text
 
+      # 检查 Claude 写了什么（这一步没有任何 token）：
+      # git 的设定没被动过；只多了清单上的翻译文件；每一份都是草稿、格式读得懂。
+      - name: Check what Claude wrote
+        if: steps.find.outputs.count != '0' && env.HAS_TOKEN == 'true'
+        env:
+          PAIRS: ${{ steps.find.outputs.pairs }}
+          GIT_CONFIG_GLOBAL: /dev/null
+          GIT_CONFIG_NOSYSTEM: '1'
+        run: |
+          { find .git/config .git/hooks .git/info -type f -exec sha256sum {} + 2>/dev/null || true; } | sort > "$RUNNER_TEMP/git-after"
+          if ! cmp -s "$RUNNER_TEMP/git-before" "$RUNNER_TEMP/git-after"; then
+            echo "::error::Files inside .git changed while Claude was running. Nothing was saved."; exit 1
+          fi
+          node scripts/check-translations.mjs
+
+      # 整个网站生成一次：翻译要是格式不对（例如测验少了栏位），在这里就停，不会存进 main 把每小时的发布弄坏。
+      - name: Build check
+        if: steps.find.outputs.count != '0' && env.HAS_TOKEN == 'true'
+        env:
+          GS_NO_FETCH: '1'
+        run: |
+          npm ci
+          npm run build
+
       - name: Save translations
         if: steps.find.outputs.count != '0' && env.HAS_TOKEN == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          GIT_CONFIG_GLOBAL: /dev/null
+          GIT_CONFIG_NOSYSTEM: '1'
         run: |
-          git add src/content/posts src/content/quizzes
-          if git diff --cached --quiet; then echo "::error::Claude did not write any file."; exit 1; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Auto-translate (draft): $(git diff --cached --name-only | xargs -n1 basename | tr '\n' ' ')"
+          # 不跑任何 git hook
+          g() { git -c core.hooksPath=/dev/null "$@"; }
+          g add src/content/posts src/content/quizzes
+          if g diff --cached --quiet; then echo "::error::Claude did not write any file."; exit 1; fi
+          g config user.name "github-actions[bot]"
+          g config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          g commit -m "Auto-translate (draft): $(g diff --cached --name-only | xargs -n1 basename | tr '\n' ' ')"
           auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
-          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin "HEAD:$GITHUB_REF_NAME"
+          # 翻译期间你可能又在 Pages CMS 存了一次：先接上最新的 main 再 push，翻译才不会白做
+          g -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" pull --rebase origin "$GITHUB_REF_NAME"
+          g -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin "HEAD:$GITHUB_REF_NAME"
