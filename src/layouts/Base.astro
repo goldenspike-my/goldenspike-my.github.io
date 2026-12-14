@@ -70,6 +70,7 @@ const enHref = lang === 'en' ? path : (altHref ?? switchLangPath(path, 'en'));
   )}
 </head>
 <body>
+  {/* 「跳到正文」在最前面：键盘第一下 Tab 就碰到（样式在 global.css 的 .skip） */}
   {lang === 'zh' && !noindex && (
     /* 浏览器语言不是中文的访客：顶上出现一行「Read this site in English」，可以关掉（关了就记住） */
     <div class="en-hint" id="en-hint" lang="en" hidden>
@@ -90,8 +91,9 @@ const enHref = lang === 'en' ? path : (altHref ?? switchLangPath(path, 'en'));
       })();
     </script>
   )}
+  <a class="skip" href="#main">{t(lang, 'skipToContent')}</a>
   <Nav lang={lang} active={active} altHref={altHref} />
-  <main><slot /></main>
+  <main id="main" tabindex="-1"><slot /></main>
   <Footer lang={lang} />
   <script>
     // 滚动到画面里才浮现（data-reveal / .reveal-list）。已经滚过头的也一起显示，免得跳页时漏掉

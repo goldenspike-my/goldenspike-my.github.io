@@ -1,87 +1,199 @@
 ---
+import site from '../data/site.json';
 import { t, url, asset, switchLangPath, type Lang } from '../lib/i18n';
+import { navGroups, topLinks, quakeLinks, stripLinks, currentSection } from './nav-links';
+// active 还收着（各页照旧传进来），但「现在在哪一页」改由网址判断，马来西亚地震页才分得出来
 interface Props { lang: Lang; active?: string; altHref?: string }
-const { lang, active, altHref } = Astro.props;
+const { lang, altHref } = Astro.props;
 const langHref = (to: Lang) => (to !== lang && altHref) ? altHref : switchLangPath(Astro.url.pathname, to);
-// 标本页还没有内容时，先不放进导航（页面本身还在，网址照样能开）
-const hasSpecimens = Object.keys(import.meta.glob('../content/specimens/**/*.md')).length > 0;
-const allLinks = [
-  { key: 'home', path: '/' },
-  { key: 'videos', path: '/videos' },
-  { key: 'blog', path: '/blog' },
-  { key: 'spikes', path: '/golden-spikes' },
-  { key: 'monitor', path: '/monitor' },
-  { key: 'quiz', path: '/quiz' },
-  { key: 'gallery', path: '/gallery' },
-] as const;
-// 「关于」放在页尾和首页的关于卡，导航少一项比较不挤
-const links = allLinks.filter((l) => l.key !== 'gallery' || hasSpecimens);
+const here = currentSection(Astro.url.pathname);
+const cur = (id: string) => (here === id ? 'page' : undefined);
+const inQuakes = quakeLinks.some((l) => l.id === here);
 ---
-<header class="nav sec-dark">
+<header class="nav sec-dark" id="site-header">
   <div class="wrap nav-inner">
-    <a class="logo" href={url(lang, '/')}>
+    <a class="logo" href={url(lang, '/')} aria-current={cur('home')}>
       <img class="logo-mark" src={asset('logo-mark.svg')} width="36" height="36" alt="" />
       <span class="logo-zh">金釘子</span>
       <span class="logo-en">GOLDEN SPIKE</span>
     </a>
-    <nav id="site-menu" class="menu" aria-label="Main">
-      {links.map((l) => (
-        <a href={url(lang, l.path)} aria-current={active === l.key ? 'page' : undefined}>{t(lang, l.key)}</a>
-      ))}
+
+    <!-- 电脑版：全部摆出来，只有「地震」底下的两页收在下拉里 -->
+    <nav class="desk" aria-label={t(lang, 'menu')}>
+      {topLinks.before.map((l) => <a class="item" href={url(lang, l.path)} aria-current={cur(l.id)}>{t(lang, l.key)}</a>)}
+      <div class="drop">
+        <button class:list={['item', 'drop-btn', { on: inQuakes }]} type="button" aria-expanded="false" aria-controls="quake-menu">
+          {t(lang, 'navQuakes')}
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
+        </button>
+        <div class="drop-list" id="quake-menu" hidden>
+          {quakeLinks.map((l) => <a href={url(lang, l.path)} aria-current={cur(l.id)}>{t(lang, l.key)}</a>)}
+        </div>
+      </div>
+      {topLinks.after.map((l) => <a class="item" href={url(lang, l.path)} aria-current={cur(l.id)}>{t(lang, l.key)}</a>)}
     </nav>
+
     <!-- 语言切换放在选单外面：手机上不用打开选单也看得到 EN -->
     <div class="lang" role="group" aria-label="Language">
       <a href={langHref('zh')} aria-current={lang === 'zh' ? 'true' : undefined} lang="zh">中文</a>
       <a href={langHref('en')} aria-current={lang === 'en' ? 'true' : undefined} lang="en">EN</a>
     </div>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-drawer"
+      data-open={t(lang, 'menu')} data-close={t(lang, 'closeMenu')}>
+      <svg class="i-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="i-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       <span class="sr-only">{t(lang, 'menu')}</span>
     </button>
   </div>
+
+  <!-- 手机版的完整选单：分三组，全站每一页都在这里 -->
+  <nav class="drawer" id="site-drawer" aria-label={t(lang, 'menu')} hidden>
+    <div class="wrap drawer-inner">
+      <a class="d-home" href={url(lang, '/')} aria-current={cur('home')}>{t(lang, 'home')}</a>
+      {navGroups.map((g) => (
+        <div class="d-group">
+          <span class="d-title">{t(lang, g.key)}</span>
+          {g.links.map((l) => <a href={url(lang, l.path)} aria-current={cur(l.id)}>{t(lang, l.key)}</a>)}
+        </div>
+      ))}
+      <a class="btn btn-gold d-sub" href={site.youtubeUrl}>{t(lang, 'subscribe')}</a>
+    </div>
+  </nav>
 </header>
+<div class="scrim" id="nav-scrim" hidden></div>
+
+<!-- 手机版：标题下面直接摆出最常用的几页，不用先点开选单。这一排会跟着页面滑走，不占着屏幕 -->
+<nav class="strip sec-dark" aria-label={t(lang, 'menu')}>
+  <div class="strip-inner">
+    {stripLinks.map((l) => <a href={url(lang, l.path)} aria-current={cur(l.id)}>{t(lang, l.key)}</a>)}
+  </div>
+</nav>
 
 <style>
   /* 背景故意留 3% 透明：完全不透明的话，没开「硬件加速」的 Chrome 滑动时会把下面的地图画成黑块 */
   .nav { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--dark-border); background: rgba(26, 22, 12, 0.97); }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; }
-  .logo { display: flex; align-items: center; gap: 10px; color: var(--dark-text); text-decoration: none; min-height: 44px; }
+  .nav-inner { display: flex; align-items: center; gap: 12px; min-height: 68px; }
+  .logo { display: flex; align-items: center; gap: 10px; color: var(--dark-text); text-decoration: none; min-height: 44px; margin-right: auto; }
   .logo-mark { width: 36px; height: 36px; flex: none; }
   .logo-zh { font-family: var(--font-cjk-serif); font-weight: 900; font-size: 21px; }
   .logo-en { font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: .12em; }
-  .menu { display: flex; align-items: center; gap: 2px; margin-left: auto; }
-  .menu > a { color: var(--dark-text); text-decoration: none; padding: 12px; font-size: 15px; font-weight: 500; white-space: nowrap; }
-  .menu > a[aria-current="page"] { color: var(--gold); }
-  .lang { display: flex; border: 1px solid var(--dark-border); border-radius: 8px; overflow: hidden; flex: none; }
-  .lang a { display: flex; align-items: center; padding: 0 14px; min-height: 40px; color: var(--dark-muted); text-decoration: none; font-weight: 700; font-size: 14px; }
-  .lang a[aria-current="true"] { background: var(--gold); color: #1A160C; }
-  .menu-btn { display: none; background: transparent; color: var(--dark-text); border: 1px solid var(--dark-border); border-radius: 8px; width: 44px; height: 44px; align-items: center; justify-content: center; }
 
-  @media (max-width: 1000px) {
+  /* ---------- 电脑版选单 ---------- */
+  .desk { display: flex; align-items: center; gap: 2px; }
+  .item { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; color: var(--dark-text); background: none; border: 0; border-radius: var(--r-sm); font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .item:hover { opacity: 1; background: rgba(245, 241, 232, .08); }
+  /* 现在这一页：金色字加一条底线（不只靠颜色分辨） */
+  .item[aria-current="page"], .item.on { color: var(--gold); font-weight: 700; }
+  .item[aria-current="page"]::after, .item.on::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; border-radius: 1px; background: var(--gold); }
+  .drop { position: relative; }
+  .drop-btn svg { transition: transform .2s; }
+  .drop-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .drop-list { position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px; padding: 8px; background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: var(--r-md); box-shadow: 0 16px 32px -12px rgba(0, 0, 0, .7); display: flex; flex-direction: column; }
+  .drop-list a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--r-sm); color: var(--dark-text); text-decoration: none; font-size: 15px; white-space: nowrap; }
+  .drop-list a:hover { opacity: 1; background: rgba(245, 241, 232, .08); }
+  .drop-list a[aria-current="page"] { color: var(--gold); font-weight: 700; box-shadow: inset 3px 0 0 var(--gold); }
+
+  .lang { display: flex; border: 1px solid var(--dark-border); border-radius: var(--r-sm); overflow: hidden; flex: none; }
+  .lang a { display: flex; align-items: center; padding: 0 14px; min-height: 40px; color: var(--dark-muted); text-decoration: none; font-weight: 700; font-size: 14px; }
+  .lang a[aria-current="true"] { background: var(--gold); color: var(--ink); }
+  .menu-btn { display: none; background: transparent; color: var(--dark-text); border: 1px solid var(--dark-border); border-radius: var(--r-sm); width: 44px; height: 44px; align-items: center; justify-content: center; flex: none; }
+  .menu-btn .i-close, .menu-btn[aria-expanded="true"] .i-open { display: none; }
+  .menu-btn[aria-expanded="true"] .i-close { display: block; }
+  .menu-btn[aria-expanded="true"] { border-color: var(--gold); color: var(--gold); }
+
+  /* ---------- 手机版 ---------- */
+  .drawer, .strip, .scrim { display: none; }
+  @media (max-width: 1023px) {
+    .desk { display: none; }
     .menu-btn { display: inline-flex; }
-    .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; background: var(--dark); border-bottom: 1px solid var(--dark-border); padding: 8px 16px 16px; }
-    .menu.open { display: flex; }
-    .menu > a { padding: 14px 8px; border-bottom: 1px solid #2D2414; font-size: 16px; }
-    .lang { margin-left: auto; }
+    .nav-inner { min-height: 60px; }
     .lang a { padding: 0 12px; min-height: 44px; }
+
+    .drawer { display: block; position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - 60px); max-height: calc(100dvh - 60px); overflow-y: auto; overscroll-behavior: contain; background: var(--dark); border-bottom: 1px solid var(--dark-border); box-shadow: 0 24px 40px -16px rgba(0, 0, 0, .8); }
+    .drawer-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 4px 32px; padding-top: 8px; padding-bottom: 24px; }
+    .d-home, .d-sub { grid-column: 1 / -1; }
+    .d-group { display: flex; flex-direction: column; padding-top: 12px; }
+    .d-title { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--dark-muted); padding: 8px 0 6px; border-bottom: 1px solid var(--dark-hair); }
+    .drawer a:not(.btn) { display: flex; align-items: center; min-height: 48px; color: var(--dark-text); text-decoration: none; font-size: 17px; font-weight: 500; border-bottom: 1px solid var(--dark-hair); }
+    .drawer a[aria-current="page"] { color: var(--gold); font-weight: 700; box-shadow: inset 3px 0 0 var(--gold); padding-left: 12px; }
+    .d-sub { margin-top: 20px; }
+    .scrim { display: block; position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, .55); }
+
+    .strip { display: block; position: relative; border-bottom: 1px solid var(--dark-border); }
+    .strip-inner { display: flex; gap: 4px; overflow-x: auto; padding: 0 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .strip-inner::-webkit-scrollbar { display: none; }
+    .strip a { position: relative; flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--dark-text); text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap; }
+    .strip a[aria-current="page"] { color: var(--gold); font-weight: 700; }
+    .strip a[aria-current="page"]::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; background: var(--gold); }
+    /* 右边淡出：提示这一排还能往右滑 */
+    .strip::after { content: ''; position: absolute; right: 0; top: 0; bottom: 1px; width: 32px; background: linear-gradient(to right, rgba(26, 22, 12, 0), var(--dark)); pointer-events: none; }
   }
   /* 窄屏：「GOLDEN SPIKE」缩小叠在「金釘子」下面，省下来的位置给语言切换 */
   @media (max-width: 520px) {
-    .logo { display: grid; grid-template-columns: auto auto; column-gap: 10px; row-gap: 3px; align-content: center; }
+    .logo { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 10px; row-gap: 3px; align-content: center; }
     .logo-mark { grid-row: 1 / span 2; align-self: center; }
     .logo-zh { font-size: 19px; line-height: 1.1; }
     .logo-en { font-size: 9px; line-height: 1; letter-spacing: .1em; }
   }
   @media (max-width: 340px) { .logo-en { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .drop-btn svg { transition: none; } }
 </style>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('.menu-btn').forEach((btn) => {
-    const menu = document.getElementById(btn.getAttribute('aria-controls') || '');
-    btn.addEventListener('click', () => {
-      const open = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!open));
-      menu?.classList.toggle('open', !open);
-    });
+  const header = document.getElementById('site-header');
+  const btn = header?.querySelector<HTMLButtonElement>('.menu-btn');
+  const drawer = document.getElementById('site-drawer');
+  const scrim = document.getElementById('nav-scrim');
+  const dropBtn = header?.querySelector<HTMLButtonElement>('.drop-btn');
+  const dropList = document.getElementById('quake-menu');
+
+  // 手机选单：按钮开关；按 Esc、点选单外面、焦点离开都会关上
+  function setDrawer(open: boolean, refocus = false) {
+    if (!btn || !drawer || !scrim) return;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.querySelector('.sr-only')!.textContent = (open ? btn.dataset.close : btn.dataset.open) || '';
+    drawer.hidden = !open;
+    scrim.hidden = !open;
+    if (open) drawer.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+    else if (refocus) btn.focus();
+  }
+  const drawerOpen = () => btn?.getAttribute('aria-expanded') === 'true';
+  btn?.addEventListener('click', () => setDrawer(!drawerOpen(), true));
+  scrim?.addEventListener('click', () => setDrawer(false));
+  drawer?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setDrawer(false); });
+
+  // 电脑版「地震」下拉
+  function setDrop(open: boolean, refocus = false) {
+    if (!dropBtn || !dropList) return;
+    dropBtn.setAttribute('aria-expanded', String(open));
+    dropList.hidden = !open;
+    if (!open && refocus) dropBtn.focus();
+  }
+  const dropOpen = () => dropBtn?.getAttribute('aria-expanded') === 'true';
+  dropBtn?.addEventListener('click', () => setDrop(!dropOpen()));
+  dropBtn?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setDrop(true); dropList?.querySelector<HTMLElement>('a')?.focus(); }
   });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (drawerOpen()) setDrawer(false, true);
+    if (dropOpen()) setDrop(false, true);
+  });
+  document.addEventListener('click', (e) => {
+    if (dropOpen() && !(e.target as HTMLElement).closest('.drop')) setDrop(false);
+  });
+  header?.addEventListener('focusout', (e) => {
+    const to = (e as FocusEvent).relatedTarget as HTMLElement | null;
+    if (!to) return;   // 点到空白处时不算
+    if (drawerOpen() && !header.contains(to)) setDrawer(false);
+    if (dropOpen() && !to.closest('.drop')) setDrop(false);
+  });
+  // 屏幕转成电脑宽度时，把手机选单收起来
+  matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) setDrawer(false); });
+
+  // 手机那一排：把现在这一页滑到看得见的位置
+  const active = document.querySelector<HTMLElement>('.strip a[aria-current="page"]');
+  const rail = active?.parentElement;
+  if (active && rail) rail.scrollLeft = active.offsetLeft - (rail.clientWidth - active.offsetWidth) / 2;
 </script>

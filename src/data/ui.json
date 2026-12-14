@@ -166,8 +166,8 @@
     "en": "Recent earthquakes worldwide from the USGS, refreshed every time you open the page."
   },
   "monitorKicker": {
-    "zh": "● 实时地震",
-    "en": "● LIVE SEISMIC MONITOR"
+    "zh": "实时地震",
+    "en": "Live seismic monitor"
   },
   "siteDescription": {
     "zh": "地质与地震科普，加上京都研究生活与旅行。",
@@ -231,7 +231,7 @@
   },
   "blogSub": {
     "zh": "视频主题深度讲解、京都生活、旅行",
-    "en": "Video's topic deep explanation, life in Kyoto, travel"
+    "en": "Each video written up in more depth, plus life in Kyoto and travel"
   },
   "seeAllYoutube": {
     "zh": "到 YouTube 看全部",
@@ -539,5 +539,85 @@
   "backHome": {
     "zh": "回到首页",
     "en": "Back to home"
+  },
+  "skipToContent": {
+    "zh": "跳到正文",
+    "en": "Skip to content"
+  },
+  "closeMenu": {
+    "zh": "关闭选单",
+    "en": "Close menu"
+  },
+  "navQuakes": {
+    "zh": "地震",
+    "en": "Earthquakes"
+  },
+  "navLiveQuakes": {
+    "zh": "全球即时地震",
+    "en": "Live earthquakes"
+  },
+  "navMyQuakes": {
+    "zh": "马来西亚地震",
+    "en": "Malaysia earthquakes"
+  },
+  "navWatchRead": {
+    "zh": "看和读",
+    "en": "Watch and read"
+  },
+  "navExplore": {
+    "zh": "地图和地震",
+    "en": "Maps and earthquakes"
+  },
+  "navChannel": {
+    "zh": "频道",
+    "en": "The channel"
+  },
+  "footerTagline": {
+    "zh": "用简单的中文，讲清楚岩石、地貌和地震。",
+    "en": "Rocks, landforms and earthquakes, explained simply."
+  },
+  "homeStartTitle": {
+    "zh": "想先看哪一个？",
+    "en": "Where would you like to start?"
+  },
+  "tileAboutQ": {
+    "zh": "这个频道在讲什么？",
+    "en": "What is this channel about?"
+  },
+  "tileAboutA": {
+    "zh": "认识金釘子，还有做这个频道的人",
+    "en": "Meet GoldenSpike and the person who makes it"
+  },
+  "tileMyA": {
+    "zh": "1976 年到现在的纪录，都在一张地图上",
+    "en": "Every record since 1976, on one map"
+  },
+  "tileLiveQ": {
+    "zh": "刚才哪里地震了？",
+    "en": "Where did the ground just shake?"
+  },
+  "tileLiveA": {
+    "zh": "全球最近的地震，打开就是最新的",
+    "en": "The latest quakes worldwide, fresh each time you open it"
+  },
+  "tileQuizQ": {
+    "zh": "看完视频，记住了多少？",
+    "en": "How much of the episode stuck?"
+  },
+  "tileQuizA": {
+    "zh": "每集一个小测验，几分钟就做完",
+    "en": "A short quiz for each episode, done in a few minutes"
+  },
+  "readThisPost": {
+    "zh": "读这篇文章",
+    "en": "Read this post"
+  },
+  "videoWithPost": {
+    "zh": "视频和文字版",
+    "en": "Video and write-up"
+  },
+  "filterBy": {
+    "zh": "筛选",
+    "en": "Filter"
   }
 }

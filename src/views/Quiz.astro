@@ -20,7 +20,9 @@ const labels = {
 <Base lang={lang} title={d.title} description={d.description} active="quiz" altHref={altHref} hasTwin={!!twin}>
   <section class="sec-dark banner">
     <div class="wrap narrow">
-      <a class="back" href={url(lang, '/quiz')}>← {t(lang, 'backToQuizzes')}</a>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={url(lang, '/quiz')}>{t(lang, 'quiz')}</a><span aria-hidden="true">›</span><span>{d.questions.length} {t(lang, 'questions')}</span>
+      </nav>
       <h1>{d.title}</h1>
       {d.description && <p>{d.description}</p>}
     </div>
@@ -48,10 +50,9 @@ const labels = {
 
 <style>
   .narrow { max-width: 760px; }
-  .banner { padding: 48px 0; }
-  .banner h1 { margin: 16px 0 0; font-family: var(--font-cjk-serif); font-weight: 900; font-size: clamp(28px, 4.5vw, 42px); }
+  .banner { padding: clamp(24px, 5vw, 48px) 0 clamp(28px, 5vw, 48px); }
+  .banner h1 { margin: 8px 0 0; font-family: var(--font-cjk-serif); font-weight: 900; font-size: clamp(28px, 4.5vw, 42px); }
   .banner p { color: var(--muted); margin: 10px 0 0; font-size: 17px; }
-  .back { display: inline-block; padding: 8px 0; text-decoration: none; font-weight: 700; }
   .progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
   .bar { height: 100%; width: 0; background: var(--gold); transition: width .3s; }
   .step { color: var(--muted); font-weight: 700; margin: 20px 0 6px; font-size: 14px; }

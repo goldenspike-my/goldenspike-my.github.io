@@ -8,14 +8,12 @@ const { lang } = Astro.props;
 const { quizzes, fallback } = await getQuizzesForLang(lang);
 ---
 <Base lang={lang} title={t(lang, 'quiz')} active="quiz">
-  <section class="sec-dark banner">
+  <section class="sec-dark page-head">
     <div class="wrap">
-      <span class="kicker">Quiz</span>
-      <h1 class="page-title">{t(lang, 'quiz')}</h1>
-      <p>{t(lang, 'quizSub')}</p>
+      <div><h1>{t(lang, 'quiz')}</h1><p class="lead">{t(lang, 'quizSub')}</p></div>
     </div>
   </section>
-  <section class="sec-light section">
+  <section class="sec-light page-body">
     <div class="wrap">
       {fallback && <p class="note">{t(lang, 'quizFallback')}</p>}
       <div class="grid">
@@ -32,14 +30,12 @@ const { quizzes, fallback } = await getQuizzesForLang(lang);
   </section>
 </Base>
 <style>
-  .banner { padding: 64px 0 56px; }
-  .banner p { color: var(--muted); margin: 10px 0 0; font-size: 17px; }
-  .banner h1 { margin-top: 8px; }
   .note { color: var(--muted); margin: 0 0 24px; }
-  .qcard { display: flex; flex-direction: column; gap: 10px; padding: 26px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; text-decoration: none; color: var(--fg); min-height: 220px; transition: transform .2s, border-color .2s; }
+  .qcard { display: flex; flex-direction: column; gap: 10px; padding: 26px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); text-decoration: none; color: var(--fg); min-height: 200px; transition: transform .2s, border-color .2s; }
   .qcard:hover { transform: translateY(-3px); border-color: var(--accent); opacity: 1; }
   .num { font-family: var(--font-display); font-weight: 700; font-size: 32px; color: var(--accent); }
-  .title { font-weight: 700; font-size: 20px; line-height: 1.45; }
+  .title { font-family: var(--font-cjk-serif); font-weight: 700; font-size: 21px; line-height: 1.45; }
+  @media (max-width: 640px) { .qcard { min-height: 0; padding: 20px; } .num { font-size: 24px; } }
   .desc { color: var(--muted); font-size: 15px; line-height: 1.7; }
   .foot { margin-top: auto; font-weight: 700; color: var(--accent); font-size: 15px; }
 </style>

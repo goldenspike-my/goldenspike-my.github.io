@@ -1181,3 +1181,123 @@ content:
         fields:
           - { name: zh, label: 中文, type: string }
           - { name: en, label: English, type: string }
+      - name: skipToContent
+        label: "全站 · 跳到正文（键盘用）"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: closeMenu
+        label: "导航 · 关闭选单"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: navQuakes
+        label: "导航 · 地震（下面有两页）"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: navLiveQuakes
+        label: "导航 · 全球即时地震"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: navMyQuakes
+        label: "导航 · 马来西亚地震"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: navWatchRead
+        label: "选单和页尾 · 第一组标题"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: navExplore
+        label: "选单和页尾 · 第二组标题"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: navChannel
+        label: "选单和页尾 · 第三组标题"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: footerTagline
+        label: "页尾 · 一句话介绍"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: homeStartTitle
+        label: "首页 · 捷径区标题"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: tileAboutQ
+        label: "首页 · 捷径一（问题）"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: tileAboutA
+        label: "首页 · 捷径一（说明）"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: tileMyA
+        label: "首页 · 捷径二（说明）"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: tileLiveQ
+        label: "首页 · 捷径三（问题）"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: tileLiveA
+        label: "首页 · 捷径三（说明）"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: tileQuizQ
+        label: "首页 · 捷径四（问题）"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: tileQuizA
+        label: "首页 · 捷径四（说明）"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: readThisPost
+        label: "首页大图 · 标签上的连结"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: videoWithPost
+        label: "视频卡 · 有文字版"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: filterBy
+        label: "列表页 · 筛选按钮的说明（给读屏软件）"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }

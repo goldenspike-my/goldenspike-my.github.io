@@ -23,9 +23,9 @@ const clientEvents = events.filter((e) => e.lat != null).map((e) => ({
 <Base lang={lang} title={t(lang, 'myTitle')} description={t(lang, 'myLead')} active="monitor">
   <section class="sec-darker my-page">
     <div class="wrap">
-      <nav class="tabs" aria-label={t(lang, 'monitor')}>
-        <a class="chip" href={url(lang, '/monitor')}>{t(lang, 'monitorTabLive')}</a>
-        <a class="chip active" href={url(lang, '/malaysia-quakes')} aria-current="page">{t(lang, 'monitorTabMalaysia')}</a>
+      <nav class="subnav" aria-label={t(lang, 'navQuakes')}>
+        <a href={url(lang, '/monitor')}>{t(lang, 'navLiveQuakes')}</a>
+        <a href={url(lang, '/malaysia-quakes')} aria-current="page">{t(lang, 'navMyQuakes')}</a>
       </nav>
       <div class="top">
         <div>
@@ -90,12 +90,12 @@ const clientEvents = events.filter((e) => e.lat != null).map((e) => ({
 
 
 <style>
-  .my-page { padding: 40px 0 72px; --ring: #F5F1E8; }   /* 值得记住的地震：白圈，跟金色的浅层地震分开 */
-  .tabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+  .my-page { padding: 16px 0 72px; --ring: #F5F1E8; }   /* 值得记住的地震：白圈，跟金色的浅层地震分开 */
   .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px; }
   .top h1 { margin-top: 10px; }
-  .sub { color: var(--muted); margin: 10px 0 0; max-width: 640px; font-size: 17px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sub { color: var(--muted); margin: 10px 0 0; max-width: 640px; font-size: 17px; line-height: 1.7; }
+  .top :global(.page-title) { font-size: var(--text-h1); }
+  @media (max-width: 640px) { .sub { font-size: 16px; } .top { margin-bottom: 20px; gap: 16px; } .prose-wrap { padding: 44px 16px 64px; } }
   .panel { display: flex; flex-wrap: wrap; gap: 20px; }
   .map-box { position: relative; flex: 3 1 560px; min-width: 0; border-radius: 14px; background: #0C0A06; }   /* 圆角外框在 global.css 的 .map-box::after */
   #map { height: clamp(420px, 68vh, 660px); }

@@ -29,6 +29,24 @@
   --font-cjk-serif: 'Noto Serif SC', 'Playfair Display', serif;
   --font-display: 'Manrope', 'Noto Sans SC', sans-serif;   /* Space Grotesk dropped: one less font to load */
   --maxw: 1280px;
+
+  /* ===== 共用的尺寸（新写的样式请用这些，不要再写零散的数字） ===== */
+  --ink: #1A160C;            /* 金色按钮上的深色字 */
+  --gold-line: #D9A60B;      /* 浅色区的金色边线 */
+  --gold-hover: #FFC933;
+  --dark-soft: #E5DCC3;      /* 深色区的内文 */
+  --dark-hair: #2D2414;      /* 深色区最淡的分隔线 */
+
+  /* 字级：说明 → 内文 → 标题 */
+  --text-xs: 12px; --text-sm: 14px; --text-base: 16px; --text-md: 17px; --text-lg: 20px; --text-xl: 24px;
+  --text-h2: clamp(26px, 4vw, 38px);
+  --text-h1: clamp(30px, 4.6vw, 44px);
+
+  /* 间距：4 的倍数 */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 88px;
+
+  /* 圆角：按钮和小标签 8、卡片 12、大块面板 16 */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-pill: 999px;
 }
 
 [hidden] { display: none !important; }
@@ -36,13 +54,15 @@
 /* Section themes: components read --fg/--muted/--accent/... so they work on both */
 .sec-dark, .sec-darker {
   --bg: var(--dark); --fg: var(--dark-text); --muted: var(--dark-muted); --accent: var(--gold);
-  --card: var(--dark-card); --ph: var(--dark-ph); --line: var(--dark-border); --ph-text: #A89A72;
+  --card: var(--dark-card); --ph: var(--dark-ph); --line: var(--dark-border); --ph-text: #B8AA82;
+  --focus: var(--gold); --edge: #857649;
   background: var(--bg); color: var(--fg);
 }
 .sec-darker { --bg: var(--darker); }
 .sec-light {
   --bg: var(--paper); --fg: var(--paper-text); --muted: var(--paper-muted); --accent: var(--gold-deep);
-  --card: var(--paper-card); --ph: var(--paper-ph); --line: var(--paper-border); --ph-text: #6E6350;
+  --card: var(--paper-card); --ph: var(--paper-ph); --line: var(--paper-border); --ph-text: #5E5440;
+  --focus: var(--gold-deep); --edge: #8F8160;   /* 浅色底上金色外框看不清楚，改用深金色 */
   background: var(--bg); color: var(--fg);
 }
 
@@ -58,28 +78,66 @@ a { color: var(--accent, var(--gold)); }
 a:hover { opacity: .85; }
 h1, h2, h3 { line-height: 1.3; }
 button { font: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--focus, var(--gold)); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3, [id] { scroll-margin-top: 84px; }   /* 跳到锚点时，别被顶上的导航盖住 */
+
+/* 用键盘的人：第一下 Tab 出现「跳到正文」 */
+.skip { position: absolute; left: 16px; top: -80px; z-index: 100; padding: 12px 18px; border-radius: var(--r-sm); background: var(--gold); color: var(--ink); font-weight: 700; text-decoration: none; }
+.skip:focus { top: 12px; }
 
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
 .section { padding: 88px 0; }
-@media (max-width: 640px) { .section { padding: 60px 0; } .wrap { padding: 0 16px; } }
+@media (max-width: 640px) { .section { padding: 52px 0; } .wrap { padding: 0 16px; } }
 
 .kicker { font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
+/* 「实时」的小圆点 */
+.kicker.live { display: inline-flex; align-items: center; gap: 8px; color: var(--cyan); }
+.kicker.live::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); }
 .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 36px; }
 /* 大标题跟 Logo、文章标题一样用宋体（Noto Serif SC），按钮和介面文字才用无衬线 */
-.sec-head h2, .page-title { margin: 0; font-family: var(--font-cjk-serif); font-weight: 900; line-height: 1.25; font-size: clamp(30px, 4vw, 38px); }
+.sec-head h2, .page-title { margin: 0; font-family: var(--font-cjk-serif); font-weight: 900; line-height: 1.25; font-size: var(--text-h2); text-wrap: balance; }
 .sec-head p { margin: 6px 0 0; color: var(--muted); }
 .sec-head > a { font-weight: 700; padding: 12px 0; text-decoration: none; }
+@media (max-width: 640px) { .sec-head { padding-bottom: 14px; margin-bottom: 24px; gap: 4px 16px; } .sec-head p { font-size: 15px; } }
+
+/* ---------- 每一页顶上的标题区（列表页、工具页共用）：小标 + 大标题 + 一句说明，右边可以放按钮 ---------- */
+.page-head { padding: clamp(32px, 6vw, 64px) 0 clamp(24px, 4vw, 40px); border-bottom: 1px solid var(--line); }
+.page-head > .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; }
+.page-head h1 { margin: 0; font-family: var(--font-cjk-serif); font-weight: 900; line-height: 1.25; font-size: var(--text-h1); text-wrap: balance; }
+.page-head .kicker + h1 { margin-top: 8px; }
+.page-head .lead { margin: 10px 0 0; max-width: 640px; color: var(--muted); font-size: var(--text-md); line-height: 1.7; }
+.page-head .side-link { font-weight: 700; text-decoration: none; padding: 12px 0; }
+.page-body { padding: clamp(28px, 4vw, 48px) 0 var(--s-9); }
+@media (max-width: 640px) { .page-body { padding-bottom: var(--s-8); } .page-head .lead { font-size: var(--text-base); } }
+
+/* 面包屑：文章页、测验页 */
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: var(--text-sm); color: var(--muted); }
+.crumbs a { color: var(--muted); padding: 10px 0; text-underline-offset: 3px; }
+.crumbs a:hover { color: var(--accent); opacity: 1; }
+
+/* 同一个主题底下的几页（例如地震：全球即时／马来西亚）：页签，跟「筛选」用的圆按钮分开 */
+.subnav { display: flex; gap: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.subnav::-webkit-scrollbar { display: none; }
+.subnav a { flex: none; display: inline-flex; align-items: center; min-height: 48px; margin-bottom: -1px; border-bottom: 3px solid transparent; color: var(--muted); font-weight: 700; font-size: var(--text-base); text-decoration: none; white-space: nowrap; }
+.subnav a:hover { color: var(--fg); opacity: 1; }
+.subnav a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); }
+
+/* 一排筛选按钮 */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+/* 通用卡片外框 */
+.card-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); }
 
 .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
 .grid-wide { display: grid; gap: 28px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 26px; border-radius: 8px; font-weight: 700; font-size: 16px; text-decoration: none; border: 1px solid transparent; }
-.btn-gold { background: var(--gold); color: #1A160C; }
-.btn-gold:hover { background: #FFC933; opacity: 1; }
-.btn-ghost { color: var(--fg); border-color: var(--line); background: transparent; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: var(--r-sm); font-weight: 700; font-size: var(--text-base); text-decoration: none; border: 1px solid transparent; text-align: center; }
+.btn-gold { background: var(--gold); color: var(--ink); }
+.btn-gold:hover { background: var(--gold-hover); opacity: 1; }
+.btn-ghost { color: var(--fg); border-color: var(--edge); background: transparent; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); opacity: 1; }
 
-.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--fg); font-weight: 500; font-size: 14px; text-decoration: none; }
+.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: var(--r-pill); border: 1px solid var(--edge); background: var(--card); color: var(--fg); font-weight: 500; font-size: var(--text-sm); text-decoration: none; }
+.chip:hover { border-color: var(--accent); opacity: 1; }
 .chip[aria-pressed="true"], .chip.active { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 700; }
 
 .ph { background: var(--ph); color: var(--ph-text); display: flex; align-items: center; justify-content: center; font-size: 13px; text-align: center; }

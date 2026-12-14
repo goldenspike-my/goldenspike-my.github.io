@@ -19,26 +19,31 @@ const shortGroups = (Object.keys(seriesNames) as (keyof typeof seriesNames)[])
   .filter((g) => g.items.length);
 ---
 <Base lang={lang} title={t(lang, 'videos')} active="videos">
-  <section class="sec-dark section">
+  <section class="sec-dark page-head">
     <div class="wrap">
-      <div class="sec-head">
-        <div><h1 class="page-title">{t(lang, 'videos')}</h1><p>{t(lang, 'videosSub')}</p></div>
-        <a href={site.youtubeUrl}>{t(lang, 'seeAllYoutube')} →</a>
+      <div><h1>{t(lang, 'videos')}</h1><p class="lead">{t(lang, 'videosSub')}</p></div>
+      <a class="side-link" href={site.youtubeUrl}>{t(lang, 'seeAllYoutube')} →</a>
+    </div>
+  </section>
+  <section class="sec-dark page-body">
+    <div class="wrap">
+      <div class="tools">
+        {chips.length > 1 && (
+          <div class="chips" role="group" aria-label={t(lang, 'filterBy')}>
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">{t(lang, 'all')}</button>
+            {chips.map((k) => <button class="chip" type="button" data-filter={k} aria-pressed="false">{seriesNames[k][lang]}</button>)}
+          </div>
+        )}
+        {shortGroups.length > 0 && <a class="jump" href="#shorts">{t(lang, 'shortsTitle')} ↓</a>}
       </div>
-      {chips.length > 1 && (
-        <div class="chips" role="group" aria-label="Series">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">{t(lang, 'all')}</button>
-          {chips.map((k) => <button class="chip" type="button" data-filter={k} aria-pressed="false">{seriesNames[k][lang]}</button>)}
-        </div>
-      )}
       <div class="grid" id="video-grid">{videos.map((v) => <VideoCard video={v} lang={lang} postHref={postLinks.get(v.id)} />)}</div>
     </div>
   </section>
   {shortGroups.length > 0 && (
-    <section class="section" id="shorts">
+    <section class="section sec-darker" id="shorts">
       <div class="wrap">
         <div class="sec-head">
-          <div><h2 class="page-title">{t(lang, 'shortsTitle')}</h2><p>{t(lang, 'shortsSub')}</p></div>
+          <div><h2>{t(lang, 'shortsTitle')}</h2><p>{t(lang, 'shortsSub')}</p></div>
         </div>
         {shortGroups.map((g) => (
           <div class="sgroup">
@@ -51,10 +56,11 @@ const shortGroups = (Object.keys(seriesNames) as (keyof typeof seriesNames)[])
   )}
 </Base>
 <style>
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-bottom: 28px; }
+  .jump { font-weight: 700; text-decoration: none; padding: 10px 0; }
   .sgroup + .sgroup { margin-top: 36px; }
-  .sgroup-title { font-size: 18px; margin: 0 0 16px; }
-  .sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 18px; }
+  .sgroup-title { font-size: 18px; margin: 0 0 16px; color: var(--muted); }
+  .sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
 </style>
 <script>
   const chips = document.querySelectorAll<HTMLButtonElement>('.chips .chip');

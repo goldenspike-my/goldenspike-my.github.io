@@ -56,6 +56,16 @@ const badges: string[] = ((site as { credlyBadges?: string[] }).credlyBadges ?? 
   .badge-list { display: flex; flex-wrap: wrap; gap: 12px; }
   .badge { min-width: 150px; }
   .text { flex: 999 1 440px; min-width: 0; max-width: 720px; }
+  /* 手机：先看到小照片和自我介绍，订阅按钮和徽章排在文字后面（原本要滑过一整屏按钮才看得到介绍） */
+  @media (max-width: 760px) {
+    .about { flex-direction: column; gap: 24px; padding-top: 32px; padding-bottom: 64px; }
+    .photo-col { display: contents; }
+    .photo { order: 0; max-width: 120px; }
+    .text { order: 1; flex: none; width: 100%; }
+    .links { order: 2; }
+    .badges { order: 3; }
+    .prose { font-size: 17px; }
+  }
   h1 { margin: 0 0 24px; font-family: var(--font-cjk-serif); font-weight: 900; font-size: clamp(30px, 4.5vw, 44px); color: #1A160C; }
   .prose { font-size: 18px; line-height: 1.95; color: var(--paper-body); }
   .prose :global(p) { margin: 0 0 20px; }

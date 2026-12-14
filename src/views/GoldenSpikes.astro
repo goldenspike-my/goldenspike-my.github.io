@@ -123,12 +123,22 @@ const langkawi = { lat: 6.40, lon: 99.68, label: t(lang, 'gsLangkawi') };
 </Base>
 
 <style>
-  .gs-page { padding: 56px 0 56px; }
+  .gs-page { padding: clamp(32px, 6vw, 64px) 0 56px; }
+  .top :global(.page-title) { font-size: var(--text-h1); }
   .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 24px; }
   .top h1 { margin-top: 10px; }
-  .sub { color: var(--muted); margin: 10px 0 0; max-width: 640px; font-size: 17px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sub { color: var(--muted); margin: 10px 0 0; max-width: 640px; font-size: 17px; line-height: 1.7; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0 0 24px; }
+  /* 手机：五格统计排成两栏，地图才不会被挤到好几屏以后 */
+  @media (max-width: 640px) {
+    .sub { font-size: 16px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .stats div { padding: 10px 12px; }
+    .stats div:last-child { grid-column: 1 / -1; }
+    .stats dt { font-size: 11px; letter-spacing: .04em; }
+    .stats dd { font-size: 16px; }
+    .lower { padding: 44px 16px 64px; }
+  }
   .stats div { background: var(--dark); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
   .stats dt { font-size: 12px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
   .stats dd { margin: 4px 0 0; font-weight: 700; font-size: 18px; color: var(--gold); }

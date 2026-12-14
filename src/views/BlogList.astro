@@ -8,16 +8,13 @@ const { lang } = Astro.props;
 const { posts, fallback } = await getPostsForLang(lang);
 ---
 <Base lang={lang} title={t(lang, 'blog')} active="blog">
-  <section class="sec-light section">
+  <section class="sec-dark page-head">
     <div class="wrap">
-      <div class="sec-head">
-        <div><h1 class="page-title">{t(lang, 'blog')}</h1><p>{t(lang, 'blogSub')}</p></div>
-        <div class="chips" role="group" aria-label="Category">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">{t(lang, 'all')}</button>
-          {(Object.keys(categories) as (keyof typeof categories)[]).map((k) =>
-            <button class="chip" type="button" data-filter={k} aria-pressed="false">{categories[k][lang]}</button>)}
-        </div>
-      </div>
+      <div><h1>{t(lang, 'blog')}</h1><p class="lead">{t(lang, 'blogSub')}</p></div>
+    </div>
+  </section>
+  <section class="sec-light page-body">
+    <div class="wrap">
       {/* 搜索：找标题、简介和标签里的字。从文章的标签点进来时（网址带 ?tag=），这里会出现那个标签 */}
       <div class="find">
         <label class="search">
@@ -28,6 +25,11 @@ const { posts, fallback } = await getPostsForLang(lang);
         <button class="chip active-tag" id="active-tag" type="button" hidden>
           <span id="active-tag-name"></span><span aria-hidden="true">×</span><span class="sr-only">{t(lang, 'clearTag')}</span>
         </button>
+        <div class="chips" role="group" aria-label={t(lang, 'filterBy')}>
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">{t(lang, 'all')}</button>
+          {(Object.keys(categories) as (keyof typeof categories)[]).map((k) =>
+            <button class="chip" type="button" data-filter={k} aria-pressed="false">{categories[k][lang]}</button>)}
+        </div>
       </div>
       {fallback && <p class="note">{t(lang, 'enFallback')}</p>}
       {posts.length
@@ -40,8 +42,10 @@ const { posts, fallback } = await getPostsForLang(lang);
 <style>
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .note { color: var(--muted); }
-  .find { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: -12px 0 28px; }
-  .search { flex: 1 1 260px; max-width: 420px; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+  .find { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 28px; }
+  .find .chips { margin-left: auto; }
+  @media (max-width: 640px) { .find .chips { margin-left: 0; } .search { max-width: none; flex-basis: 100%; } }
+  .search { flex: 1 1 260px; max-width: 420px; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; background: var(--card); border: 1px solid var(--edge); border-radius: 999px; color: var(--muted); }
   .search:focus-within { border-color: var(--accent); }
   .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--fg); }
   .active-tag { gap: 8px; border-color: var(--accent); color: var(--accent); font-weight: 700; }

@@ -11,17 +11,19 @@ const rendered = await Promise.all(items.map(async (s) => ({ s, Content: (await 
 const usedTypes = (Object.keys(specimenTypes) as (keyof typeof specimenTypes)[]).filter((k) => items.some((s) => s.data.type === k));
 ---
 <Base lang={lang} title={t(lang, 'gallery')} active="gallery">
-  <section class="sec-dark section">
+  <section class="sec-dark page-head">
     <div class="wrap">
-      <div class="sec-head">
-        <div><h1 class="page-title">{t(lang, 'gallery')}</h1><p>{t(lang, 'gallerySub')}</p></div>
-        {usedTypes.length > 1 && (
-          <div class="chips" role="group" aria-label="Type">
-            <button class="chip" type="button" data-filter="all" aria-pressed="true">{t(lang, 'all')}</button>
-            {usedTypes.map((k) => <button class="chip" type="button" data-filter={k} aria-pressed="false">{specimenTypes[k][lang]}</button>)}
-          </div>
-        )}
-      </div>
+      <div><h1>{t(lang, 'gallery')}</h1><p class="lead">{t(lang, 'gallerySub')}</p></div>
+    </div>
+  </section>
+  <section class="sec-dark page-body">
+    <div class="wrap">
+      {usedTypes.length > 1 && (
+        <div class="chips" role="group" aria-label={t(lang, 'filterBy')}>
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">{t(lang, 'all')}</button>
+          {usedTypes.map((k) => <button class="chip" type="button" data-filter={k} aria-pressed="false">{specimenTypes[k][lang]}</button>)}
+        </div>
+      )}
 
       {items.length === 0 && (
         <div class="empty">
@@ -59,7 +61,7 @@ const usedTypes = (Object.keys(specimenTypes) as (keyof typeof specimenTypes)[])
   </section>
 </Base>
 <style>
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips { margin-bottom: 28px; }
   .empty { border: 1px dashed var(--line); border-radius: 16px; padding: 64px 24px; text-align: center; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .masonry { columns: 3 280px; column-gap: 20px; }
   .item { break-inside: avoid; margin: 0 0 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
