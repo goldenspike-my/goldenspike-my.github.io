@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import type { CollectionEntry } from 'astro:content';
 import { t, url, type Lang } from '../lib/i18n';
 import { getQuizzes } from '../lib/quizzes';
+import { getPosts } from '../lib/posts';
 import { slugOf, findTwin } from '../lib/twins';
 import { jsonForScript } from '../lib/json';
 interface Props { quiz: CollectionEntry<'quizzes'>; lang: Lang }
@@ -12,6 +13,9 @@ const d = quiz.data;
 const twin = findTwin(quiz, await getQuizzes());
 const otherLang: Lang = lang === 'zh' ? 'en' : 'zh';
 const altHref = twin ? url(otherLang, `/quiz/${slugOf(twin)}`) : url(otherLang, '/quiz');
+// 这份测验对应的文章：同一支视频（youtubeId）的文章，没有才找同名（slug）的。做完测验可以回去读
+const posts = await getPosts(d.lang);
+const post = (d.youtubeId && posts.find((p) => p.data.youtubeId === d.youtubeId)) || posts.find((p) => slugOf(p) === slugOf(quiz));
 const labels = {
   next: t(lang, 'next'), result: t(lang, 'result'), retry: t(lang, 'retry'),
   correct: t(lang, 'correct'), wrong: t(lang, 'wrong'), score: t(lang, 'score'),
@@ -42,6 +46,14 @@ const labels = {
         <p class="big" id="score"></p>
         <button class="btn btn-gold" id="retry" type="button">{labels.retry}</button>
         <a class="btn btn-ghost" href={url(lang, '/quiz')}>{t(lang, 'backToQuizzes')}</a>
+        {post && (
+          /* 做完了：带回这份测验的文章（文章里有视频和完整的解释） */
+          <a class="post-link" href={url(d.lang, `/blog/${slugOf(post)}`)}>
+            <span class="tag">{t(lang, 'quizPostKicker')}</span>
+            <span class="pl-title">{post.data.title}</span>
+            <span class="pl-go">{t(lang, 'quizPostGo')} →</span>
+          </a>
+        )}
       </div>
     </div>
   </section>
@@ -67,6 +79,11 @@ const labels = {
   .feedback :global(strong) { display: block; margin-bottom: 4px; }
   .next { margin-top: 24px; }
   .done { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  /* 做完之后回文章的卡片（样子跟文章页底下的测验卡一样） */
+  .post-link { align-self: stretch; margin-top: 16px; display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; text-align: left; background: var(--paper-card); border: 1px solid var(--line); border-left: 4px solid #D9A60B; border-radius: 0 12px 12px 0; text-decoration: none; color: var(--paper-text); transition: border-color .2s; }
+  .post-link:hover { border-color: #D9A60B; opacity: 1; }
+  .pl-title { font-family: var(--font-cjk-serif); font-weight: 700; font-size: 21px; line-height: 1.45; }
+  .pl-go { font-weight: 700; font-size: 15px; color: var(--accent); }
   .big { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 64px; color: var(--accent); }
 </style>
 

@@ -619,5 +619,13 @@
   "filterBy": {
     "zh": "筛选",
     "en": "Filter"
+  },
+  "quizPostKicker": {
+    "zh": "想知道为什么，文章里都有",
+    "en": "The full story is in the post"
+  },
+  "quizPostGo": {
+    "zh": "读这篇文章",
+    "en": "Read the post"
   }
 }

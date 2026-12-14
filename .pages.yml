@@ -1301,3 +1301,15 @@ content:
         fields:
           - { name: zh, label: 中文, type: string }
           - { name: en, label: English, type: string }
+      - name: quizPostKicker
+        label: "测验页 · 做完后回文章的小标题"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }
+      - name: quizPostGo
+        label: "测验页 · 做完后回文章的按钮"
+        type: object
+        fields:
+          - { name: zh, label: 中文, type: string }
+          - { name: en, label: English, type: string }

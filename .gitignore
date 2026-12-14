@@ -5,5 +5,8 @@ dist/
 .env.*
 .DS_Store
 
+# 卡片用的小图：发布时由 scripts/make-thumbs.mjs 做出来，不存进仓库
+public/uploads/thumbs/
+
 # Internal working notes: kept locally, not published
 HANDOFF.md

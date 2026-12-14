@@ -36,6 +36,7 @@ jobs:
       - run: npm run check   # 类型检查：写错的栏位、文字的 key 在这里就会被挡下来
       - run: npm test        # 排程时间、中英文配对、地震波形解码的小测试
       - run: node scripts/shrink-uploads.mjs   # 发布前把太大的照片缩小（不改动仓库里的原图）
+      - run: node scripts/make-thumbs.mjs      # 再替大照片各做一张小图，给列表上的卡片用（手机不用下载大图）
       - run: npm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}

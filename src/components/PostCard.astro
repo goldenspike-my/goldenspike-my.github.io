@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { categories, formatDate, readingTime, t, url, asset, type Lang } from '../lib/i18n';
 import { slugOf } from '../lib/twins';
+import { thumbSrcset } from '../lib/thumbs.mjs';
 // variant="text"：首页用的纯文字卡（不放封面，避免跟上面的视频缩图重复）
 interface Props { post: CollectionEntry<'posts'>; lang: Lang; variant?: 'text' }
 const { post, lang, variant } = Astro.props;
@@ -9,13 +10,15 @@ const d = post.data;
 const cat = categories[d.category];
 const href = url(d.lang, `/blog/${slugOf(post)}`);
 const mins = readingTime(post.body || '');
+// 手机上卡片只有三四百像素宽：有小图就让浏览器自己挑（见 src/lib/thumbs.mjs）
+const srcset = variant === 'text' ? undefined : await thumbSrcset(d.cover, asset);
 ---
 <a class:list={['pcard', variant]} href={href} data-category={d.category}
   data-tags={d.tags.join('|').toLowerCase()} data-text={`${d.title} ${d.description} ${d.tags.join(' ')}`.toLowerCase()}>
   {variant === 'text'
     ? <span class="core" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     : d.cover
-    ? <img src={asset(d.cover)} alt={d.coverAlt || ''} loading="lazy" />
+    ? <img src={asset(d.cover)} srcset={srcset} sizes={srcset ? '(max-width: 760px) 100vw, 420px' : undefined} alt={d.coverAlt || ''} loading="lazy" />
     : <div class="ph cover-ph" aria-hidden="true">
         <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 20l6-9 4 5 3-4 7 8z"/><circle cx="17" cy="6" r="2"/></svg>
       </div>}
