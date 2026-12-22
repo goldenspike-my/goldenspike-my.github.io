@@ -57,5 +57,6 @@
       "explanation": "An earthquake has a single magnitude. Shaking is bigger nearby and smaller far away, but the calculation allows for the distance, so it comes out as the same number."
     }
   ],
-  "publishAt": "2027-01-03 20:00"
+  "publishAt": "2027-01-03 20:00",
+  "youtubeId": "CLg6uK2YbzY"
 }

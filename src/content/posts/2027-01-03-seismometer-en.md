@@ -16,12 +16,13 @@ tags:
   - Inertia
 draft: false
 publishAt: "2027-01-03 20:00"
+youtubeId: "CLg6uK2YbzY"
 ---
 Whenever there's a big earthquake in Sumatra, people in KL's tower blocks are still asking each other whether they felt it when the news is already giving the magnitude and the epicentre. The Malaysian Meteorological Department says it can put out earthquake information within eight minutes of its sensors detecting a quake.[1]
 
 This episode's video is about how a seismometer works. Inside is a weight hanging on a spring. The ground moves, the weight barely does, and measuring the difference between the two tells you how much the ground moved. In this post I want to tell the other half of the story. How did we get here? And how small a movement can this "lazy weight" actually measure?
 
-If you'd like the one-minute version first, try the teaser short for this episode, "If a seismometer shakes with the ground, how can it measure the shaking?"
+If you'd like the one-minute version first, try the teaser short for this episode, "[If a seismometer shakes with the ground, how can it measure the shaking?](https://youtube.com/shorts/e-K3xsMckrM)"
 
 ![From the video: in an earthquake the frame moves with the ground while the weight, thanks to inertia, stays almost still (schematic; based on USGS and IRIS)](/uploads/blog/ep09-inertia.jpg)
 

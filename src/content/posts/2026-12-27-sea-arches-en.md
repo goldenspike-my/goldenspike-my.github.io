@@ -18,12 +18,13 @@ tags:
   - Limestone
 draft: false
 publishAt: "2026-12-27 20:00"
+youtubeId: "_zUNlkwjsLk"
 ---
 On a boat trip at Kilim, everyone's camera points at the caves, the arches and the pillars of rock standing in the sea. Hardly anyone looks at the line along the waterline, where the rock turns darker and is cut back into the cliff as if someone had sliced it sideways with a knife.
 
 This episode's video is about how waves carve caves, arches and stacks out of a cliff. Here I want to come at it from a different direction. If you're sitting in that boat, what can the rocks in front of you tell you? Which line is a record of the tide, which cave was never cut by the waves at all, and where is the height of the sea from thousands of years ago still written on the rock?
 
-If you'd rather have the one-minute version first, the teaser short for this episode, "Why are seaside cliffs cut in at the bottom?", is all about that line.
+If you'd rather have the one-minute version first, the teaser short for this episode, "[Why are seaside cliffs cut in at the bottom?](https://youtube.com/shorts/VjP6CIdv3R8)", is all about that line.
 
 ![The limestone cliffs of Kilim Geoforest Park (photo: Gregorio02, CC BY-SA 4.0)](/uploads/blog/ep08-kilim-photo.jpg)
 

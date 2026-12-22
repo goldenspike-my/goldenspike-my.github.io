@@ -1,6 +1,68 @@
 {
   "videos": [
     {
+      "youtubeId": "Gl2qe4JkwZE",
+      "title": "地面为什么会突然塌出一个大洞？",
+      "titleEn": "Why does the ground suddenly cave in?",
+      "series": "landforms",
+      "format": "short",
+      "date": "2026-12-31"
+    },
+    {
+      "youtubeId": "hUinYynrjiE",
+      "title": "雪也是一种矿物？",
+      "titleEn": "Is snow a mineral?",
+      "series": "rocks",
+      "format": "short",
+      "date": "2026-12-24"
+    },
+    {
+      "youtubeId": "gPI_AZcG3m4",
+      "title": "马来西亚为什么没有活火山？",
+      "titleEn": "Why doesn't Malaysia have any active volcanoes?",
+      "series": "rocks",
+      "format": "short",
+      "date": "2026-12-29"
+    },
+    {
+      "youtubeId": "40cJ2WYyCcY",
+      "title": "地震的时候，地面为什么会变成泥浆？",
+      "titleEn": "Why does the ground turn to mud in an earthquake?",
+      "series": "seismology",
+      "format": "short",
+      "date": "2026-12-22"
+    },
+    {
+      "youtubeId": "e-K3xsMckrM",
+      "title": "地震仪也跟着地在摇，怎么量得出摇了多少？",
+      "titleEn": "If a seismometer shakes with the ground, how can it measure the shaking?",
+      "series": "seismology",
+      "format": "short",
+      "date": "2027-01-02"
+    },
+    {
+      "youtubeId": "CLg6uK2YbzY",
+      "title": "地震仪是怎么把地震记下来的？",
+      "titleEn": "How does a seismometer record an earthquake?",
+      "series": "seismology",
+      "date": "2027-01-03"
+    },
+    {
+      "youtubeId": "VjP6CIdv3R8",
+      "title": "海边的悬崖，为什么下面凹进去一条？",
+      "titleEn": "Why are seaside cliffs cut in at the bottom?",
+      "series": "landforms",
+      "format": "short",
+      "date": "2026-12-26"
+    },
+    {
+      "youtubeId": "_zUNlkwjsLk",
+      "title": "海浪怎么把悬崖切出洞、拱门和石柱？",
+      "titleEn": "How do waves carve caves, arches and sea stacks out of a cliff?",
+      "series": "landforms",
+      "date": "2026-12-27"
+    },
+    {
       "youtubeId": "IgGRZgFR12A",
       "title": "大地震之后，下一个会不会更大？",
       "titleEn": "After a big earthquake, could the next one be even bigger?",
