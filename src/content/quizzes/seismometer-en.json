@@ -1,0 +1,61 @@
+{
+  "title": "How does a seismometer record an earthquake? Quiz",
+  "slug": "seismometer",
+  "description": "Watched \"How does a seismometer record an earthquake?\" Test what you know about the weight inside, the wiggly line and finding the epicentre.",
+  "lang": "en",
+  "order": 14,
+  "draft": false,
+  "questions": [
+    {
+      "question": "In an earthquake, what does the weight hanging on a spring inside a seismometer do?",
+      "options": [
+        "Shakes hard along with the frame",
+        "Stays almost still because of inertia",
+        "Gets flung out of the frame by the spring"
+      ],
+      "answer": 2,
+      "explanation": "The frame moves with the ground, but inertia keeps the weight almost still, just as your body wants to keep going when a bus brakes suddenly. Measuring the difference between the frame and the weight tells you how much the ground moved."
+    },
+    {
+      "question": "In early paper seismographs, how was the wiggly line drawn?",
+      "options": [
+        "The pen hung from the weight, and the drum holding the paper moved with the ground",
+        "The pen shook with the ground while the paper stayed still",
+        "Someone drew it by hand while watching the ground shake"
+      ],
+      "answer": 1,
+      "explanation": "The pen hung from the weight, which barely moved, while the drum moved with the ground. So the line on the paper was really drawn by the ground moving under the pen."
+    },
+    {
+      "question": "The further an earthquake is from a station, what happens to the gap between the P-wave and S-wave arrivals?",
+      "options": [
+        "It gets shorter",
+        "It gets longer",
+        "It's always the same"
+      ],
+      "answer": 2,
+      "explanation": "P-waves travel faster than S-waves, so the further away the quake, the bigger the gap between them, just as a longer wait between lightning and thunder means the storm is further away."
+    },
+    {
+      "question": "One station only knows how far away an earthquake is. How do we find the epicentre?",
+      "options": [
+        "See which station shook the most",
+        "Draw a circle round each of three stations; where they cross is the epicentre",
+        "Look at the shape of the P-wave"
+      ],
+      "answer": 2,
+      "explanation": "One station gives a distance but no direction, so the quake could be anywhere on a circle around it. Where the circles from three stations cross is the epicentre."
+    },
+    {
+      "question": "For the same earthquake, nearby stations record big swings and distant ones small swings. How many magnitudes does the quake have?",
+      "options": [
+        "One per station",
+        "Just one, because the distance is taken into account in the calculation",
+        "Only the nearest station's counts"
+      ],
+      "answer": 2,
+      "explanation": "An earthquake has a single magnitude. Shaking is bigger nearby and smaller far away, but the calculation allows for the distance, so it comes out as the same number."
+    }
+  ],
+  "publishAt": "2027-01-03 20:00"
+}

@@ -1,0 +1,61 @@
+{
+  "title": "How do sea caves, arches and stacks form? Quiz",
+  "slug": "sea-arches",
+  "description": "Watched \"How do waves carve caves, arches and sea stacks out of a cliff?\" Test what you know about notches, arches and stacks.",
+  "lang": "en",
+  "order": 13,
+  "draft": false,
+  "questions": [
+    {
+      "question": "Why is it the band right along the waterline that gets cut into the cliffs at Kilim?",
+      "options": [
+        "A river used to flow there",
+        "That's where the waves and the sea hit the rock most often and for longest",
+        "The rock in that band was a softer kind to begin with"
+      ],
+      "answer": 2,
+      "explanation": "The sea only rises and falls between high and low tide each day, so that band takes the most waves for the longest time. It wears away the most, and over time it's cut back into a notch."
+    },
+    {
+      "question": "Where do the waves open up a cliff first, to make a sea cave?",
+      "options": [
+        "Along cracks and weaker spots in the rock",
+        "At the top of the cliff",
+        "Where the rock is hardest"
+      ],
+      "answer": 1,
+      "explanation": "Rock isn't equally hard all the way through; it has cracks and weaker spots. The waves dig those out first, and as a crack gets deeper it becomes a sea cave."
+    },
+    {
+      "question": "How does a headland sticking out into the sea become a sea arch?",
+      "options": [
+        "An earthquake shakes a hole through it",
+        "Waves attack it from both sides until the two caves meet in the middle",
+        "Rainwater dissolves a hole down from the top"
+      ],
+      "answer": 2,
+      "explanation": "Waves hit both sides of the headland. The caves on each side get deeper until they break through in the middle, and that's a sea arch."
+    },
+    {
+      "question": "What's left after the top of a sea arch falls in?",
+      "options": [
+        "A bigger arch",
+        "A flat sandy beach",
+        "A pillar of rock standing in the sea, a sea stack"
+      ],
+      "answer": 3,
+      "explanation": "As the base is hollowed out, the rock above loses its support and comes down in one piece, leaving the outer pillar standing. That's a sea stack."
+    },
+    {
+      "question": "What happened to Darwin's Arch in the Galápagos in May 2021?",
+      "options": [
+        "Its top fell into the sea, leaving two pillars",
+        "It was blown up",
+        "It was swallowed by the sea and can't be seen any more"
+      ],
+      "answer": 1,
+      "explanation": "Ecuador's environment ministry announced that the top of Darwin's Arch had fallen into the sea through natural erosion. Only two pillars are left, the step from arch to stack."
+    }
+  ],
+  "publishAt": "2026-12-27 20:00"
+}
